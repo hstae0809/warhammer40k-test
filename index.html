@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>워해머 40K 나만의 팩션 찾기 테스트</title>
-  <meta property="og:title" content="워해머 40K 나만의 팩션 찾기 테스트" />
-  <meta property="og:description" content="10가지 질문으로 알아보는 내 플레이 스타일에 딱 맞는 워해머 40,000 진영! (20개 팩션 지원)" />
+  <title>워해머 40K 나만의 팩션 &amp; 챕터 찾기 테스트</title>
+  <meta property="og:title" content="워해머 40K 나만의 팩션 &amp; 챕터 찾기 테스트" />
+  <meta property="og:description" content="22개 공식 팩션과 90+개 챕터·군단·서브팩션 중 내 성향에 딱 맞는 군단은? (서플리먼트 챕터 + 샐러맨더·랩터 등 공식 설정 챕터 완벽 지원)" />
   <meta property="og:type" content="website" />
   <style>
     :root {
@@ -33,13 +33,13 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 18px 14px 40px;
+      padding: 18px 14px 44px;
       line-height: 1.55;
     }
 
     .app {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
     }
 
     .card {
@@ -60,7 +60,7 @@
     .eyebrow {
       text-align: center;
       font-size: 11px;
-      letter-spacing: 3px;
+      letter-spacing: 2.6px;
       color: var(--gold);
       font-weight: 700;
       text-transform: uppercase;
@@ -69,7 +69,7 @@
 
     h1 {
       text-align: center;
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 800;
       color: var(--gold-soft);
       margin-bottom: 10px;
@@ -78,33 +78,39 @@
 
     .subtitle {
       text-align: center;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .pill-row {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
+      gap: 7px;
+      margin-bottom: 22px;
     }
 
     .pill {
-      font-size: 12px;
-      padding: 5px 11px;
+      font-size: 11.5px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: rgba(212, 175, 55, 0.1);
       border: 1px solid rgba(212, 175, 55, 0.3);
       color: var(--gold-soft);
     }
 
+    .mode-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .btn {
       width: 100%;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 15px 18px;
+      padding: 14px 18px;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
@@ -121,6 +127,21 @@
       box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
     }
     .btn-primary:hover { filter: brightness(1.06); }
+
+    .btn-chapter {
+      background: linear-gradient(135deg, rgba(158, 42, 43, 0.35), rgba(45, 32, 68, 0.45));
+      color: #f8e5b4;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+    }
+    .btn-chapter:hover { filter: brightness(1.12); border-color: var(--gold-soft); }
+
+    .btn-sub-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      opacity: 0.85;
+      margin-top: 3px;
+    }
 
     .btn-kakao {
       background: #FEE500;
@@ -146,6 +167,18 @@
     .btn-ghost:hover { color: var(--text); border-color: var(--gold); }
 
     /* Quiz screen */
+    .mode-banner {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 12px;
+    }
+
     .progress-wrap {
       margin-bottom: 20px;
     }
@@ -175,17 +208,17 @@
     }
 
     .q-title {
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       line-height: 1.45;
     }
 
     .options {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .opt-btn {
@@ -194,13 +227,13 @@
       color: var(--text);
       border: 1px solid #2c2c3a;
       border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 14.5px;
+      padding: 13px 15px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.16s ease;
       font-family: inherit;
-      line-height: 1.45;
+      line-height: 1.42;
     }
 
     .opt-btn:hover {
@@ -224,62 +257,184 @@
     }
 
     /* Result screen */
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
     .result-badge {
       display: inline-block;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 4px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 10px;
-      letter-spacing: 1px;
+      letter-spacing: 0.6px;
     }
 
     .faction-imperium { background: rgba(212, 175, 55, 0.18); color: #f3d576; border: 1px solid #d4af37; }
     .faction-chaos { background: rgba(185, 45, 45, 0.22); color: #ff8c8c; border: 1px solid #c93b3b; }
     .faction-xenos { background: rgba(65, 175, 130, 0.18); color: #82e6ba; border: 1px solid #3ea87b; }
 
+    .badge-supp { background: rgba(212, 175, 55, 0.24); color: #ffe58f; border: 1px solid #f0d57a; }
+    .badge-first { background: rgba(91, 141, 239, 0.2); color: #a7c5ff; border: 1px solid #5b8def; }
+    .badge-lore { background: rgba(114, 196, 132, 0.18); color: #9ee8ae; border: 1px solid #58a86a; }
+    .badge-traitor { background: rgba(201, 59, 59, 0.24); color: #ff9c9c; border: 1px solid #d94c4c; }
+
     .result-head {
       text-align: center;
-      padding-bottom: 18px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .result-emoji {
-      font-size: 52px;
-      margin-bottom: 6px;
+      font-size: 48px;
+      margin-bottom: 4px;
     }
 
     .result-name {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 900;
       color: var(--gold-soft);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .result-en {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
-      letter-spacing: 1px;
-      margin-bottom: 12px;
+      letter-spacing: 0.9px;
+      margin-bottom: 11px;
     }
 
     .result-quote {
-      font-size: 14px;
+      font-size: 13.5px;
       font-style: italic;
       color: #e6d7b0;
       background: rgba(212, 175, 55, 0.08);
       border-left: 3px solid var(--gold);
-      padding: 10px 14px;
+      padding: 9px 13px;
       border-radius: 0 8px 8px 0;
       text-align: left;
     }
 
     .result-desc {
-      font-size: 14px;
+      font-size: 13.8px;
       color: var(--text);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       line-height: 1.65;
+    }
+
+    /* Chapter / Subfaction Highlight Card */
+    .chapter-card {
+      background: linear-gradient(135deg, rgba(32, 28, 22, 0.92), rgba(20, 20, 30, 0.95));
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .chapter-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .chapter-eyebrow-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.6px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .color-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .chapter-name {
+      font-size: 19px;
+      font-weight: 900;
+      color: #fff3cc;
+      line-height: 1.25;
+    }
+
+    .chapter-en {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .chapter-quote {
+      font-size: 12.5px;
+      font-style: italic;
+      color: #e4d4a8;
+      margin: 8px 0;
+    }
+
+    .chapter-desc {
+      font-size: 13.2px;
+      color: #e8e4dc;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .chapter-alt-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 12px;
+      margin-bottom: 7px;
+      font-weight: 700;
+    }
+
+    .chapter-alt-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .chapter-alt-btn {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid #323244;
+      border-radius: 10px;
+      padding: 9px 10px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .chapter-alt-btn:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.09);
+    }
+    .chapter-alt-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+    .chapter-alt-sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
     }
 
     .stat-box {
@@ -287,7 +442,7 @@
       border: 1px solid #262633;
       border-radius: 12px;
       padding: 14px 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .stat-box h3, .sub-section h3 {
@@ -299,10 +454,10 @@
 
     .stat-row {
       display: grid;
-      grid-template-columns: 74px 1fr 34px;
+      grid-template-columns: 76px 1fr 34px;
       align-items: center;
       gap: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       font-size: 12.5px;
     }
     .stat-row:last-child { margin-bottom: 0; }
@@ -324,12 +479,12 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .tag {
-      font-size: 12px;
-      padding: 4px 10px;
+      font-size: 11.5px;
+      padding: 4px 9px;
       border-radius: 8px;
       background: #1f1f2b;
       border: 1px solid #323244;
@@ -337,7 +492,7 @@
     }
 
     .sub-section {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .runner-ups {
@@ -350,20 +505,20 @@
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid #2a2a38;
       border-radius: 10px;
-      padding: 12px;
+      padding: 11px;
       cursor: pointer;
       transition: border-color 0.15s ease;
     }
     .runner-card:hover { border-color: var(--gold); }
     .runner-rank { font-size: 11px; color: var(--gold); font-weight: 700; }
-    .runner-name { font-size: 14px; font-weight: 800; margin: 2px 0; }
-    .runner-short { font-size: 11.5px; color: var(--muted); }
+    .runner-name { font-size: 13.5px; font-weight: 800; margin: 2px 0; }
+    .runner-short { font-size: 11.2px; color: var(--muted); }
 
     .share-grid {
       display: flex;
       flex-direction: column;
       gap: 9px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     .share-row-2 {
@@ -397,12 +552,41 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* All Factions Drawer */
+    /* Codex Drawer */
+    .codex-wrap {
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .codex-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .codex-tab {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #323244;
+      background: #191923;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .codex-tab.active {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--gold);
+      color: var(--gold-soft);
+    }
+
     .codex-list {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 12px;
       max-height: 360px;
       overflow-y: auto;
     }
@@ -415,8 +599,32 @@
       cursor: pointer;
     }
     .codex-item:hover { border-color: var(--gold); }
-    .codex-item .cn { font-size: 13px; font-weight: 700; }
-    .codex-item .ce { font-size: 11px; color: var(--muted); }
+    .codex-item .cn { font-size: 12.8px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+    .codex-item .ce { font-size: 10.8px; color: var(--muted); margin-top: 2px; }
+
+    .dot-sm {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    .shared-banner {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(158, 42, 43, 0.16));
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .shared-banner-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      margin-bottom: 9px;
+    }
 
     .hidden { display: none !important; }
   </style>
@@ -427,32 +635,51 @@
     <section id="screen-start" class="card">
       <div class="crest">⚔️</div>
       <div class="eyebrow">WARHAMMER 40,000 · 10TH EDITION</div>
-      <h1>나에게 맞는 워해머 40K<br/>팩션 찾기 테스트</h1>
+      <h1>나에게 맞는 워해머 40K<br/>팩션 &amp; 챕터 찾기 테스트</h1>
       <p class="subtitle">
-        인류 제국 · 카오스 · 외계인 20개 팩션 중<br/>
-        내 게임 플레이 스타일과 전투 성향에 딱 맞는 군단은?
+        단순 진영만 나오는 게 아니다!<br/>
+        서플리먼트 챕터부터 샐러맨더·랩터·나이트 로드·알파 리전 등<br/>
+        공식 설정 세부 챕터·군단까지 성향별로 정밀 매칭합니다.
       </p>
       <div class="pill-row">
-        <span class="pill">총 10문항 · 약 1분</span>
-        <span class="pill">20개 주요 팩션 지원</span>
+        <span class="pill">22개 공식 팩션</span>
+        <span class="pill">스마 18챕터 + 카스마 10군단</span>
+        <span class="pill">총 90+ 세부 서브팩션</span>
         <span class="pill">카톡 결과 공유</span>
       </div>
-      <button class="btn btn-primary" onclick="startQuiz()">전장으로 출격하기 →</button>
-      <div style="margin-top: 10px;">
-        <button class="btn btn-ghost" onclick="toggleCodex('start-codex')">전체 20개 팩션 미리보기</button>
+
+      <div class="mode-stack">
+        <button class="btn btn-primary" onclick="startQuiz('all')">
+          ⚔️ 전체 팩션 + 세부 챕터/군단 찾기 (12문항)
+          <span class="btn-sub-label">제국·카오스·외계인 전체 중 내 진영과 딱 맞는 세부 챕터·군단까지 한 번에!</span>
+        </button>
+        <button class="btn btn-chapter" onclick="startQuiz('marine')">
+          🛡️ 스페이스 마린 &amp; 카오스 챕터·군단 집중 찾기 (10문항)
+          <span class="btn-sub-label">서플리먼트 챕터 + 샐러맨더·랩터·카르카로돈 + 카오스 10군단 (총 28종) 직행!</span>
+        </button>
+        <button class="btn btn-ghost" onclick="toggleCodex('start-codex-wrap')">📚 전체 팩션 &amp; 챕터·군단 도감 미리보기</button>
       </div>
-      <div id="start-codex" class="codex-list hidden"></div>
+
+      <div id="start-codex-wrap" class="codex-wrap hidden">
+        <div class="codex-tabs">
+          <button class="codex-tab active" onclick="renderCodexTab('factions', this)">전체 22팩션</button>
+          <button class="codex-tab" onclick="renderCodexTab('sm', this)">스페이스 마린 18챕터</button>
+          <button class="codex-tab" onclick="renderCodexTab('chaos', this)">카오스 마린 10군단</button>
+        </div>
+        <div id="start-codex" class="codex-list"></div>
+      </div>
     </section>
 
     <!-- QUIZ SCREEN -->
     <section id="screen-quiz" class="card hidden">
+      <div id="q-mode-banner" class="mode-banner"></div>
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span id="q-counter">Q1 / 10</span>
-          <span id="q-percent">10%</span>
+          <span id="q-counter">Q1 / 12</span>
+          <span id="q-percent">8%</span>
         </div>
         <div class="progress-bar">
-          <div id="q-fill" class="progress-fill" style="width: 10%"></div>
+          <div id="q-fill" class="progress-fill" style="width: 8%"></div>
         </div>
       </div>
       <div id="q-title" class="q-title"></div>
@@ -465,8 +692,13 @@
 
     <!-- RESULT SCREEN -->
     <section id="screen-result" class="card hidden">
+      <div id="r-shared-banner" class="shared-banner hidden">
+        <div class="shared-banner-text">💌 친구가 공유한 워해머 40K 테스트 결과입니다!</div>
+        <button class="btn btn-primary" style="padding:11px 14px; font-size:13.5px;" onclick="goHome()">⚔️ 나도 내 팩션 &amp; 챕터 테스트해보기</button>
+      </div>
+
       <div class="result-head">
-        <div id="r-badge" class="result-badge"></div>
+        <div id="r-badges" class="badge-row"></div>
         <div id="r-emoji" class="result-emoji"></div>
         <div id="r-name" class="result-name"></div>
         <div id="r-en" class="result-en"></div>
@@ -474,6 +706,29 @@
       </div>
 
       <p id="r-desc" class="result-desc"></p>
+
+      <!-- Recommended Chapter / Subfaction Highlight -->
+      <div id="r-chapter-wrap" class="chapter-card hidden">
+        <div class="chapter-eyebrow">
+          <span id="r-ch-eyebrow" class="chapter-eyebrow-title">🔥 너에게 딱 맞는 추천 챕터 / 군단</span>
+          <span id="r-ch-badge" class="result-badge"></span>
+        </div>
+        <div class="chapter-header">
+          <span id="r-ch-color" class="color-swatch"></span>
+          <div>
+            <div id="r-ch-name" class="chapter-name"></div>
+            <div id="r-ch-en" class="chapter-en"></div>
+          </div>
+        </div>
+        <div id="r-ch-quote" class="chapter-quote"></div>
+        <p id="r-ch-desc" class="chapter-desc"></p>
+        <div id="r-ch-tags" class="tags" style="margin-bottom:0;"></div>
+
+        <div id="r-ch-alts-wrap">
+          <div class="chapter-alt-label">같은 진영 내 다른 추천 챕터·분파 (클릭해서 비교하기)</div>
+          <div id="r-ch-alts" class="chapter-alt-row"></div>
+        </div>
+      </div>
 
       <div id="r-tags" class="tags"></div>
 
@@ -483,7 +738,7 @@
       </div>
 
       <div class="sub-section">
-        <h3>비슷하게 잘 맞는 차선 팩션</h3>
+        <h3 id="r-runners-title">비슷하게 잘 맞는 차선 추천</h3>
         <div id="r-runners" class="runner-ups"></div>
       </div>
 
@@ -493,25 +748,273 @@
           <button class="btn btn-secondary" onclick="copyResultText()">📋 결과 텍스트 복사</button>
           <button class="btn btn-secondary" onclick="downloadResultCard()">🖼 결과 카드 저장</button>
         </div>
-        <button class="btn btn-ghost" onclick="startQuiz()">🔄 다시 테스트하기</button>
+        <div class="share-row-2">
+          <button class="btn btn-ghost" onclick="restartCurrentMode()">🔄 이 모드 다시하기</button>
+          <button class="btn btn-ghost" onclick="goHome()">🏠 처음으로 / 모드 변경</button>
+        </div>
       </div>
     </section>
   </div>
 
-  <canvas id="share-canvas" width="900" height="1120" class="hidden"></canvas>
+  <canvas id="share-canvas" width="900" height="1220" class="hidden"></canvas>
   <div id="toast" class="toast"></div>
 
   <script>
-    // 8 Playstyle Axes:
-    // melee, shoot, horde, elite, tank, speed, tricks, vibe(imp/chaos/xenos)
+    // =========================================================================
+    // 14 Playstyle & Lore Axes:
+    // Core combat: melee, shoot, horde, elite, tank, speed, tricks
+    // Subfaction/Chapter flavor: stealth, fire, zeal, tech
+    // Alignment: imp, chaos, xenos
+    // =========================================================================
+    const AXES_ALL = ["melee", "shoot", "horde", "elite", "tank", "speed", "tricks", "stealth", "fire", "zeal", "tech", "imp", "chaos", "xenos"];
+    const AXES_SUB = ["melee", "shoot", "horde", "elite", "tank", "speed", "tricks", "stealth", "fire", "zeal", "tech"];
+
+    // -------------------------------------------------------------------------
+    // Space Marine 18 Chapters (5 Official Supplements + 6 First Founding + 7 Official Lore Successors)
+    // -------------------------------------------------------------------------
+    const SM_CHAPTERS = [
+      // Official Supplements (5)
+      {
+        id: "dark_angels", name: "다크 엔젤", en: "Dark Angels", tier: "공식 서플리먼트", tierClass: "badge-supp",
+        color: "#1f5e3b", emoji: "🗡️",
+        quote: "회개하라! 내일 너희는 죽으리니.",
+        short: "터미네이터 데스윙 + 고속 레이븐윙 + 플라즈마 비밀 기사단",
+        desc: "1군단의 위엄을 지닌 비밀주의 기사단입니다. 불굴의 터미네이터 '데스윙'과 고속 바이크 '레이븐윙', 강력한 플라즈마 화력을 조합해 묵직하면서도 신비로운 엘리트 전술을 펼칩니다.",
+        tags: ["#공식서플리먼트", "#데스윙터미네이터", "#플라즈마화력", "#비밀기사단"],
+        profile: { melee: 7, shoot: 8, horde: 2, elite: 10, tank: 9, speed: 6, tricks: 7, stealth: 5, fire: 6, zeal: 8, tech: 8, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "blood_angels", name: "블러드 엔젤", en: "Blood Angels", tier: "공식 서플리먼트", tierClass: "badge-supp",
+        color: "#b81d24", emoji: "🪽",
+        quote: "생귀니우스의 피로, 우리는 하늘에서 내려와 적을 심판한다.",
+        short: "점프팩 강습 근접 특화 + 고귀함과 광기의 이중성",
+        desc: "예술과 고귀함을 사랑하지만 전투에서는 '붉은 갈증'과 '검은 분노'에 휩싸여 하늘에서 적진으로 쏟아지는 최강의 근접 강습 챕터입니다. 점프팩과 데스 컴퍼니의 폭발적 돌격이 일품입니다.",
+        tags: ["#공식서플리먼트", "#점프팩강습", "#근접폭딜", "#비극적영웅"],
+        profile: { melee: 10, shoot: 5, horde: 3, elite: 9, tank: 7, speed: 9, tricks: 4, stealth: 2, fire: 5, zeal: 9, tech: 4, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "space_wolves", name: "스페이스 울프", en: "Space Wolves", tier: "공식 서플리먼트", tierClass: "badge-supp",
+        color: "#6a8ba8", emoji: "🐺",
+        quote: "펜리스의 늑대들은 결코 사슬에 묶이지 않는다!",
+        short: "바이킹 야성 + 썬더울프 기병 + 호쾌한 근접 난전",
+        desc: "코덱스의 딱딱한 규율을 거부하고, 펜리스의 전사 문화와 늑대 기병·영웅 서사(Saga)를 중시하는 야성적인 챕터입니다. 거칠고 화끈한 근접전과 호쾌한 영웅 플레이를 좋아한다면 최고입니다.",
+        tags: ["#공식서플리먼트", "#바이킹감성", "#늑대기병", "#야성근접전"],
+        profile: { melee: 10, shoot: 5, horde: 4, elite: 8, tank: 8, speed: 8, tricks: 4, stealth: 4, fire: 4, zeal: 7, tech: 3, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "black_templars", name: "블랙 템플러", en: "Black Templars", tier: "공식 서플리먼트", tierClass: "badge-supp",
+        color: "#222228", emoji: "✝️",
+        quote: "연민도, 후회도, 두려움도 없다! 영원한 성전을 위하여!",
+        short: "광신적 십자군 대군 + 체인소드 근접 돌격",
+        desc: "황제를 신으로 숭배하며 사이커를 배척하고, 끝없는 성전을 벌이는 광신적 기사단입니다. 대규모 크루세이더 분대가 맹세를 외치며 적진으로 돌격해 체인소드로 갈아버리는 로망이 압도적입니다.",
+        tags: ["#공식서플리먼트", "#영원한성전", "#광신기사단", "#근접물량돌격"],
+        profile: { melee: 10, shoot: 4, horde: 7, elite: 7, tank: 8, speed: 7, tricks: 3, stealth: 1, fire: 6, zeal: 10, tech: 2, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "deathwatch", name: "데스워치", en: "Deathwatch", tier: "공식 서플리먼트", tierClass: "badge-supp",
+        color: "#383b45", emoji: "👁️",
+        quote: "외계인이 숨 쉴 곳은 은하 어디에도 없다.",
+        short: "각 챕터 베테랑 연합 + 특수탄환·킬팀 맞춤 전술",
+        desc: "수많은 챕터에서 차출된 최정예 베테랑들이 모여 이단심문소와 함께 외계인을 사냥하는 특수부대입니다. 상황에 맞춰 특수 탄약과 킬팀 조합을 바꾸는 하이테크 전술의 재미가 뛰어납니다.",
+        tags: ["#공식서플리먼트", "#외계인사냥꾼", "#특수부대킬팀", "#전술유연성"],
+        profile: { melee: 7, shoot: 8, horde: 2, elite: 10, tank: 7, speed: 7, tricks: 9, stealth: 7, fire: 5, zeal: 7, tech: 9, imp: 10, chaos: 0, xenos: 0 }
+      },
+
+      // First Founding (6)
+      {
+        id: "ultramarines", name: "울트라마린", en: "Ultramarines", tier: "퍼스트 파운딩", tierClass: "badge-first",
+        color: "#1e4fa3", emoji: "🏛️",
+        quote: "용기와 명예로! (Courage and Honour!)",
+        short: "코덱스 아스타르테스의 정석 + 완벽한 올라운더 지휘",
+        desc: "프라이마크 로부테 길리먼의 후예이자 제국 최고의 전술 교과서 챕터입니다. 어떤 상황에서도 흔들리지 않는 유연한 교리 전환과 탄탄한 정통 올라운더 운영을 원하는 플레이어에게 완벽합니다.",
+        tags: ["#퍼스트파운딩", "#전술교과서", "#완벽밸런스", "#로마감성"],
+        profile: { melee: 7, shoot: 8, horde: 4, elite: 8, tank: 8, speed: 6, tricks: 7, stealth: 4, fire: 6, zeal: 7, tech: 9, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "salamanders", name: "샐러맨더", en: "Salamanders", tier: "퍼스트 파운딩", tierClass: "badge-first",
+        color: "#228b3b", emoji: "🔥",
+        quote: "전투의 불길 속으로, 전쟁의 모루 위로!",
+        short: "화염·멜타 중근거리 소각 + 시민을 지키는 불굴의 대장장이",
+        desc: "서플리먼트가 없어도 팬층이 엄청난 인기 챕터! 모든 장비를 직접 벼리는 장인 정신, 화염방사기와 멜타로 적을 녹여버리는 중근거리 화력, 그리고 제국 시민을 끝까지 지키는 인간미가 매력입니다.",
+        tags: ["#퍼스트파운딩", "#화염과멜타", "#시민수호자", "#불굴의맷집"],
+        profile: { melee: 7, shoot: 8, horde: 3, elite: 8, tank: 10, speed: 4, tricks: 4, stealth: 2, fire: 10, zeal: 7, tech: 7, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "imperial_fists", name: "임페리얼 피스트", en: "Imperial Fists", tier: "퍼스트 파운딩", tierClass: "badge-first",
+        color: "#e2b007", emoji: "🏰",
+        quote: "우리는 요새요, 적은 부서지는 파도일 뿐이다.",
+        short: "철벽 방어 + 공성전 + 볼터·중화기 집중 사격",
+        desc: "황궁을 수호한 공성·방어전의 절대 강자입니다. 한 치도 물러서지 않는 불굴의 고집, 압도적인 볼터 사격과 중화기 화력으로 적의 요새를 무너뜨리고 거점을 철벽처럼 지켜냅니다.",
+        tags: ["#퍼스트파운딩", "#공성방어전", "#볼터화력", "#철벽수호"],
+        profile: { melee: 5, shoot: 10, horde: 4, elite: 8, tank: 10, speed: 3, tricks: 4, stealth: 1, fire: 9, zeal: 8, tech: 7, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "iron_hands", name: "아이언 핸즈", en: "Iron Hands", tier: "퍼스트 파운딩", tierClass: "badge-first",
+        color: "#4d5259", emoji: "🦾",
+        quote: "육신은 나약하다. 강철만이 영원하다.",
+        short: "기계화 기갑·드레드노트 군단 + 사이버네틱 극강 맷집",
+        desc: "감정과 약한 육신을 버리고 기계로 몸을 대체하는 냉철한 기갑 특화 챕터입니다. 드레드노트와 중전차, 테크마린의 수리 시너지로 적의 화력을 비웃으며 밀고 나가는 단단한 기계화 사격전을 펼칩니다.",
+        tags: ["#퍼스트파운딩", "#드레드노트", "#기갑화력", "#사이버네틱"],
+        profile: { melee: 5, shoot: 9, horde: 2, elite: 9, tank: 10, speed: 4, tricks: 5, stealth: 2, fire: 8, zeal: 4, tech: 10, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "white_scars", name: "화이트 스카", en: "White Scars", tier: "퍼스트 파운딩", tierClass: "badge-first",
+        color: "#d9dadf", emoji: "⚡",
+        quote: "번개처럼 내리치고, 바람처럼 사라져라!",
+        short: "초고속 바이크·스피더 기동전 + 치고 빠지는 번개 돌격",
+        desc: "초원의 유목 기마 전사 감성을 지닌 최고 속도의 챕터입니다. 아웃라이더 바이크와 고속 강습 부대로 전장을 종횡무진 누비며 적의 측면을 베고 빠지는 호쾌한 기동전의 쾌감이 일품입니다.",
+        tags: ["#퍼스트파운딩", "#바이크기동전", "#초고속돌격", "#유목전사"],
+        profile: { melee: 8, shoot: 6, horde: 3, elite: 7, tank: 5, speed: 10, tricks: 7, stealth: 5, fire: 3, zeal: 6, tech: 5, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "raven_guard", name: "레이븐 가드", en: "Raven Guard", tier: "퍼스트 파운딩", tierClass: "badge-first",
+        color: "#2b2f3a", emoji: "🪶",
+        quote: "그림자 속에서 승리를! (Victorus aut Mortis!)",
+        short: "은신 침투 + 점프팩 암살 + 적 지휘관 참수 작전",
+        desc: "정면 대결 대신 어둠 속에 숨어 적의 지휘부와 보급선을 단숨에 끊어버리는 게릴라·암살 특화 챕터입니다. 뱅가드 은신 보병과 라이트닝 클로 급습으로 상대를 심리적으로 압박합니다.",
+        tags: ["#퍼스트파운딩", "#그림자암살", "#은신침투", "#참수작전"],
+        profile: { melee: 7, shoot: 7, horde: 3, elite: 8, tank: 5, speed: 9, tricks: 9, stealth: 10, fire: 3, zeal: 5, tech: 7, imp: 10, chaos: 0, xenos: 0 }
+      },
+
+      // Official Lore Successors (7)
+      {
+        id: "raptors", name: "랩터", en: "Raptors", tier: "공식 설정 석세서", tierClass: "badge-lore",
+        color: "#5b6e49", emoji: "🎯",
+        quote: "화려한 깃발보다 위장 도색과 정확한 한 발이 전쟁을 이긴다.",
+        short: "현대전 밀리터리 리얼리즘 + 위장·정찰·저격 실용주의 챕터",
+        desc: "레이븐 가드 계열의 공식 설정 인기 석세서! 과시적인 명예나 화려한 갑주 대신 환경에 맞춘 국방색 위장 도색, 저격, 드론 정찰, 합리적 전술을 구사하는 '워해머에서 가장 이성적인 현대 특수부대' 챕터입니다.",
+        tags: ["#공식설정챕터", "#현대전실용주의", "#저격과정찰", "#위장도색"],
+        profile: { melee: 4, shoot: 10, horde: 3, elite: 8, tank: 5, speed: 8, tricks: 9, stealth: 10, fire: 4, zeal: 2, tech: 10, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "carcharodons", name: "카르카로돈 (스페이스 샤크)", en: "Carcharodons", tier: "공식 설정 석세서", tierClass: "badge-lore",
+        color: "#6b737b", emoji: "🦈",
+        quote: "침묵 속에서 나타나, 피의 바다만 남긴다.",
+        short: "은하 외곽의 무음 공포 기습 + 잔혹한 체인액스 근접 학살",
+        desc: "은하계 변방의 어둠을 떠돌다 소리 없이 나타나 적을 무자비하게 도륙하는 상어 문양의 공포 챕터입니다. 고대 장비와 체인액스, 침묵 속의 기습 돌격이 결합된 다크하고 거친 매력이 넘칩니다.",
+        tags: ["#공식설정챕터", "#스페이스샤크", "#무음기습", "#잔혹근접학살"],
+        profile: { melee: 10, shoot: 4, horde: 3, elite: 8, tank: 7, speed: 8, tricks: 7, stealth: 9, fire: 3, zeal: 7, tech: 3, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "crimson_fists", name: "크림슨 피스트", en: "Crimson Fists", tier: "공식 설정 석세서", tierClass: "badge-lore",
+        color: "#1b3a6b", emoji: "✊",
+        quote: "우리에겐 아직 왼손이 남아 있다.",
+        short: "절망 속에서도 굴하지 않는 불굴의 소수정예 + 대물량 방어전",
+        desc: "임페리얼 피스트의 대표 석세서이자 오크 대침공에서 살아남은 불굴의 챕터입니다. 소수의 정예 병력으로 압도적인 수의 적을 버텨내며 볼터 화력으로 역전하는 드라마틱한 수비전에 딱 맞습니다.",
+        tags: ["#공식설정챕터", "#불굴의역전", "#볼터정예", "#대물량특화"],
+        profile: { melee: 6, shoot: 9, horde: 2, elite: 9, tank: 9, speed: 5, tricks: 6, stealth: 4, fire: 7, zeal: 8, tech: 7, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "flesh_tearers", name: "플레시 티어러", en: "Flesh Tearers", tier: "공식 설정 석세서", tierClass: "badge-lore",
+        color: "#6e1419", emoji: "🩸",
+        quote: "분노가 우리를 집어삼키기 전에, 적을 먼저 갈기갈기 찢어라!",
+        short: "통제 불능에 가까운 광폭 근접 학살 + 체인소드 돌격",
+        desc: "블러드 엔젤 석세서 중 가장 과격하고 잔혹한 챕터입니다. 아군마저 두려워할 정도의 광기와 체인소드 난무로 적을 산산조각 내는, 제국판 광전사 플레이를 원한다면 최고의 선택입니다.",
+        tags: ["#공식설정챕터", "#제국광전사", "#극강근접", "#체인소드학살"],
+        profile: { melee: 10, shoot: 3, horde: 4, elite: 8, tank: 6, speed: 9, tricks: 2, stealth: 2, fire: 5, zeal: 10, tech: 2, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "blood_ravens", name: "블러드 레이븐", en: "Blood Ravens", tier: "공식 설정 석세서", tierClass: "badge-lore",
+        color: "#8f2424", emoji: "📖",
+        quote: "지식은 힘이다. 잘 지켜라.",
+        short: "사이커(라이브러리안) 중심 전술 + 유물 수집·정보전",
+        desc: "던 오브 워 시리즈로 유명한 공식 설정 챕터! 수많은 라이브러리안(사이커)을 보유해 미래 예지와 사이킥 화력, 치밀한 정보전으로 적을 농락하며 귀중한 유물을 수집하는 지적·전술적 챕터입니다.",
+        tags: ["#공식설정챕터", "#사이커특화", "#정보전", "#던오브워근본"],
+        profile: { melee: 6, shoot: 7, horde: 3, elite: 8, tank: 6, speed: 6, tricks: 10, stealth: 6, fire: 5, zeal: 5, tech: 10, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "minotaurs", name: "미노타우르", en: "Minotaurs", tier: "공식 설정 석세서", tierClass: "badge-lore",
+        color: "#8c6533", emoji: "🐂",
+        quote: "하이 로드의 명령이라면, 동료 마린조차 예외 없이 분쇄한다.",
+        short: "스파르타식 중무장 전면전 + 대(對)마린 전문 폭력 집단",
+        desc: "테라의 하이 로드 직속으로 반역 챕터를 통째로 섬멸하는 무자비한 중장갑 챕터입니다. 고대 그리스 청동 갑주 감성, 최신 장비와 풀 챕터 단위 전면 돌파로 상대를 찍어 누릅니다.",
+        tags: ["#공식설정챕터", "#스파르타청동", "#중장갑돌파", "#무자비한집행자"],
+        profile: { melee: 9, shoot: 7, horde: 3, elite: 9, tank: 10, speed: 5, tricks: 3, stealth: 1, fire: 7, zeal: 8, tech: 6, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "lamenters", name: "라멘터", en: "Lamenters", tier: "공식 설정 석세서", tierClass: "badge-lore",
+        color: "#d9b634", emoji: "💛",
+        quote: "우리가 사랑하는 이들을 위해, 영광 속에서 죽노라!",
+        short: "지독한 불운에도 끝까지 시민을 지키는 비극의 선역 영웅들",
+        desc: "은하 최악의 저주받은 운명을 타고났지만, 단 한 번도 민간인을 버리지 않고 희생하며 싸우는 진정한 영웅 챕터입니다. 노란색과 체크무늬 어깨갑주, 낭만과 희생정신을 사랑한다면 강추!",
+        tags: ["#공식설정챕터", "#진정한선역", "#희생과낭만", "#체크무늬감성"],
+        profile: { melee: 8, shoot: 6, horde: 4, elite: 7, tank: 8, speed: 7, tricks: 4, stealth: 3, fire: 5, zeal: 9, tech: 5, imp: 10, chaos: 0, xenos: 0 }
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // Chaos Space Marine 6 Legions/Warbands (Inside CSM Faction)
+    // -------------------------------------------------------------------------
+    const CSM_LEGIONS = [
+      {
+        id: "black_legion", name: "블랙 리전", en: "Black Legion", tier: "트레이터 리전", tierClass: "badge-traitor",
+        color: "#222026", emoji: "👁️",
+        quote: "수치와 그림자 속에서 우리는 다시 검은 갑주를 입는다!",
+        short: "아바돈의 만능 정복 군단 + 카오스 언디바이디드 올라운더",
+        desc: "워마스터 아바돈이 이끄는 카오스 최대의 정복 군단입니다. 사격·근접·터미네이터·악마 병기 어느 하나 빠지지 않는 공격적 올라운더로, 카오스의 정통 패왕 간지를 즐길 수 있습니다.",
+        tags: ["#트레이터리전", "#아바돈의군단", "#카오스올라운더", "#검은성전"],
+        profile: { melee: 8, shoot: 8, horde: 5, elite: 8, tank: 7, speed: 7, tricks: 6, stealth: 3, fire: 7, zeal: 8, tech: 6, imp: 0, chaos: 10, xenos: 0 }
+      },
+      {
+        id: "iron_warriors", name: "아이언 워리어", en: "Iron Warriors", tier: "트레이터 리전", tierClass: "badge-traitor",
+        color: "#73767d", emoji: "⚙️",
+        quote: "안에는 강철을, 밖에도 강철을! (Iron Within, Iron Without!)",
+        short: "냉철한 공성·포병 화력 + 데몬 엔진·중장갑 실용주의",
+        desc: "광신이나 신앙을 경멸하고 오직 냉혹한 계산, 포격, 공성전, 그리고 악마를 기계에 가둬 쓰는 '데몬 엔진'으로 승부하는 실용주의 군단입니다. 위험선(Hazard Stripe) 도색과 묵직한 화력전이 매력입니다.",
+        tags: ["#트레이터리전", "#공성과포병", "#데몬엔진", "#냉철한실용주의"],
+        profile: { melee: 5, shoot: 10, horde: 4, elite: 8, tank: 10, speed: 3, tricks: 5, stealth: 2, fire: 10, zeal: 2, tech: 10, imp: 0, chaos: 10, xenos: 0 }
+      },
+      {
+        id: "night_lords", name: "나이트 로드", en: "Night Lords", tier: "트레이터 리전", tierClass: "badge-traitor",
+        color: "#1c2d5a", emoji: "🦇",
+        quote: "우리는 너희를 위해 찾아왔다! (Ave Dominus Nox!)",
+        short: "공포·심리전 + 점프팩(랩터/워프탈론) 기습 암살",
+        desc: "정면 승부 대신 어둠 속에서 공포를 퍼뜨리고 사기가 꺾인 적을 점프팩 강습으로 도륙하는 테러 전술의 대가들입니다. 번개 문양 갑주와 잔혹한 치고 빠지기 암살 플레이를 좋아한다면 단연 1순위!",
+        tags: ["#트레이터리전", "#공포심리전", "#점프팩암살", "#다크히어로감성"],
+        profile: { melee: 9, shoot: 5, horde: 3, elite: 7, tank: 4, speed: 10, tricks: 9, stealth: 10, fire: 3, zeal: 4, tech: 5, imp: 0, chaos: 10, xenos: 0 }
+      },
+      {
+        id: "word_bearers", name: "워드 베어러", en: "Word Bearers", tier: "트레이터 리전", tierClass: "badge-traitor",
+        color: "#7c1d26", emoji: "🔥",
+        quote: "태초의 진리를 받아들여라. 어둠의 신들이 너희를 부른다!",
+        short: "카오스 광신도 + 악마 빙의(포제스드) & 컬티스트 대군",
+        desc: "호루스 헤러시의 흑막이자 카오스 4대 신을 열렬히 숭배하는 광신적 사제 군단입니다. 다크 어포슬의 저주와 악마가 빙의된 포제스드, 끝없는 컬티스트 물량으로 전장을 지옥으로 바꿉니다.",
+        tags: ["#트레이터리전", "#악마빙의", "#카오스광신", "#컬티스트물량"],
+        profile: { melee: 9, shoot: 5, horde: 8, elite: 7, tank: 7, speed: 6, tricks: 8, stealth: 2, fire: 7, zeal: 10, tech: 4, imp: 0, chaos: 10, xenos: 0 }
+      },
+      {
+        id: "alpha_legion", name: "알파 리전", en: "Alpha Legion", tier: "트레이터 리전", tierClass: "badge-traitor",
+        color: "#1b7a78", emoji: "🐍",
+        quote: "하이드라 도미나투스. 내가 바로 알파리우스다.",
+        short: "첩보·위장·교란·사보타주 — 워해머 최고의 트릭스터 군단",
+        desc: "적진 내부의 공작원, 가짜 명령, 은신 침투와 원거리 사격 교란으로 아군인지 적군인지조차 헷갈리게 만드는 최고 난이도 두뇌파 군단입니다. 심리전과 트릭 플레이를 사랑한다면 완벽합니다.",
+        tags: ["#트레이터리전", "#내가알파리우스", "#첩보와교란", "#두뇌트릭스터"],
+        profile: { melee: 5, shoot: 8, horde: 5, elite: 7, tank: 5, speed: 8, tricks: 10, stealth: 10, fire: 4, zeal: 2, tech: 9, imp: 0, chaos: 10, xenos: 0 }
+      },
+      {
+        id: "red_corsairs", name: "레드 커세어", en: "Red Corsairs", tier: "공식 설정 워밴드", tierClass: "badge-lore",
+        color: "#a81e24", emoji: "🏴‍☠️",
+        quote: "제국의 세금은 거절한다. 우리가 모든 것을 약탈하겠다!",
+        short: "우주 해적 연합 + 초고속 기습·약탈 기동전",
+        desc: "바답 전쟁의 반역자 휴론 블랙하트가 이끄는 최대 규모의 카오스 해적 워밴드입니다. 바이크와 수송선으로 번개처럼 돌진해 거점을 빼앗고 약탈하는 시원하고 자유분방한 기동전이 강점입니다.",
+        tags: ["#공식설정워밴드", "#우주해적", "#초고속약탈", "#자유분방기동"],
+        profile: { melee: 8, shoot: 7, horde: 6, elite: 6, tank: 5, speed: 10, tricks: 7, stealth: 5, fire: 5, zeal: 4, tech: 5, imp: 0, chaos: 10, xenos: 0 }
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 22 Main Factions (Each with Official Subfactions / Chapters / Legions)
+    // -------------------------------------------------------------------------
     const FACTIONS = [
       {
         id: "space_marines", name: "스페이스 마린", en: "Space Marines", side: "imperium", sideKr: "인류 제국", emoji: "🛡️",
         quote: "그들은 두려움을 알지 못할 것이다.",
-        short: "밸런스 최강의 올라운더 정예 군단",
-        desc: "사격, 근접, 맷집, 기동성 어느 하나 빠지지 않는 워해머 40K의 대표 올라운더입니다. 상황에 맞춰 어떤 전술이든 유연하게 대응하고 싶고, 든든한 정예 보병과 전차의 조화를 즐기는 플레이어에게 가장 잘 맞습니다.",
-        tags: ["#올라운더", "#정예군단", "#입문최적", "#전술유연성"],
-        profile: { melee: 7, shoot: 8, horde: 3, elite: 8, tank: 8, speed: 6, tricks: 5, imp: 10, chaos: 0, xenos: 0 }
+        short: "18개 공식 챕터로 확장되는 최강 정예 초인 군단",
+        desc: "사격, 근접, 맷집, 기동성 어느 하나 빠지지 않는 워해머 40K의 대표 정예 군단입니다. 서플리먼트 5대 챕터부터 샐러맨더·랩터·카르카로돈 등 공식 설정 챕터까지 내 성향에 꼭 맞는 챕터를 고르는 재미가 압도적입니다.",
+        tags: ["#정예초인", "#18개공식챕터", "#전술유연성", "#제국의천사"],
+        profile: { melee: 7, shoot: 8, horde: 3, elite: 8, tank: 8, speed: 6, tricks: 6, stealth: 5, fire: 6, zeal: 7, tech: 7, imp: 10, chaos: 0, xenos: 0 },
+        subTitle: "🛡️ 너에게 딱 맞는 스페이스 마린 챕터",
+        subfactions: SM_CHAPTERS
       },
       {
         id: "custodes", name: "아뎁투스 쿠스토데스", en: "Adeptus Custodes", side: "imperium", sideKr: "인류 제국", emoji: "👑",
@@ -519,7 +1022,14 @@
         short: "극소수 최정예 황금 탱커 & 근접 학살",
         desc: "모델 수는 적지만 한 명 한 명이 영웅급 스펙을 자랑하는 초정예 군단입니다. 압도적인 방어력과 치명적인 근접 화력으로 적의 공격을 정면에서 버텨내며 쓸어버리는 묵직한 플레이를 선호한다면 최고의 선택입니다.",
         tags: ["#초소수정예", "#황금갑주", "#압도적맷집", "#근접강자"],
-        profile: { melee: 9, shoot: 5, horde: 1, elite: 10, tank: 10, speed: 6, tricks: 4, imp: 10, chaos: 0, xenos: 0 }
+        profile: { melee: 9, shoot: 5, horde: 1, elite: 10, tank: 10, speed: 6, tricks: 4, stealth: 3, fire: 4, zeal: 8, tech: 7, imp: 10, chaos: 0, xenos: 0 },
+        subTitle: "👑 추천 쿠스토데스 방패단 (Shield Host)",
+        subfactions: [
+          { id: "shadowkeepers", name: "섀도우키퍼", en: "Shadowkeepers", tier: "공식 방패단", tierClass: "badge-lore", color: "#222024", quote: "어둠의 감옥을 지키는 침묵의 간수들.", short: "검은 황금 갑주 + 적 약화·정예 사냥", desc: "황궁 지하의 금지된 괴물들을 감시하는 방패단입니다. 적의 공격력을 깎고 핵심 괴수·영웅을 정밀 제압하는 전술에 강합니다.", tags: ["#검은황금", "#정예사냥", "#디버프"], profile: { melee: 8, shoot: 5, horde: 1, elite: 10, tank: 10, speed: 5, tricks: 8, stealth: 8, fire: 3, zeal: 6, tech: 8 } },
+          { id: "solar_watch", name: "솔라 워치", en: "Solar Watch", tier: "공식 방패단", tierClass: "badge-lore", color: "#e8e4d8", quote: "태양계 전체가 우리의 순찰 구역이다.", short: "백은 갑주 + 제트바이크 초고속 선제 타격", desc: "태양계 외곽을 지키는 기동 방패단입니다. 버투스 프라에토르 제트바이크와 빠른 전진 배치로 적을 선제 제압합니다.", tags: ["#백은갑주", "#제트바이크", "#고속기동"], profile: { melee: 9, shoot: 6, horde: 1, elite: 10, tank: 8, speed: 10, tricks: 6, stealth: 4, fire: 4, zeal: 7, tech: 6 } },
+          { id: "aquilan_shield", name: "아퀼란 쉴드", en: "Aquilan Shield", tier: "공식 방패단", tierClass: "badge-lore", color: "#68329b", quote: "제국의 미래를 짊어진 자를 끝까지 수호한다.", short: "황금과 자주색 + 철벽 방어·반격 특화", desc: "중요한 인물을 목숨 걸고 호위하는 수호 방패단입니다. 극강의 내구력과 반격으로 거점을 절대 내주지 않습니다.", tags: ["#철벽수호", "#반격특화", "#황금자주"], profile: { melee: 8, shoot: 5, horde: 1, elite: 10, tank: 10, speed: 4, tricks: 4, stealth: 2, fire: 4, zeal: 9, tech: 6 } },
+          { id: "dread_host", name: "드레드 호스트", en: "Dread Host", tier: "공식 방패단", tierClass: "badge-lore", color: "#8c1d24", quote: "황제의 분노가 하늘에서 쏟아진다.", short: "딥스트라이크 텔레포트 강습 + 압도적 근접 파괴", desc: "황제의 위협을 뿌리 뽑기 위해 텔레포트로 적진 한복판에 강하해 무자비하게 섬멸하는 공격형 방패단입니다.", tags: ["#텔레포트강습", "#무자비돌격", "#공격형"], profile: { melee: 10, shoot: 5, horde: 1, elite: 10, tank: 9, speed: 7, tricks: 5, stealth: 3, fire: 7, zeal: 9, tech: 6 } }
+        ]
       },
       {
         id: "astra_militarum", name: "아스트라 밀리타룸", en: "Astra Militarum", side: "imperium", sideKr: "인류 제국", emoji: "💣",
@@ -527,7 +1037,14 @@
         short: "인해전술 보병 + 압도적 전차·포병 화력",
         desc: "끝없이 쏟아지는 보병 분대와 전장을 뒤덮는 전차·자주포의 포격으로 적을 압도하는 정통 밀리터리 팩션입니다. 명령(Order) 시스템으로 대규모 병력을 지휘하고 화력전을 펼치는 재미가 탁월합니다.",
         tags: ["#전차군단", "#포병화력", "#인해전술", "#밀리터리감성"],
-        profile: { melee: 2, shoot: 10, horde: 10, elite: 2, tank: 6, speed: 4, tricks: 5, imp: 10, chaos: 0, xenos: 0 }
+        profile: { melee: 2, shoot: 10, horde: 10, elite: 2, tank: 6, speed: 4, tricks: 5, stealth: 4, fire: 10, zeal: 6, tech: 6, imp: 10, chaos: 0, xenos: 0 },
+        subTitle: "💣 추천 제국 방위군 연대 (Regiment)",
+        subfactions: [
+          { id: "cadian", name: "카디안 쇼크 트룹", en: "Cadian Shock Troops", tier: "공식 대표 연대", tierClass: "badge-first", color: "#556b45", quote: "행성은 부서져도, 가드는 무너지지 않았다!", short: "제국 표준 정예 보병 + 전차 합동 화력전", desc: "제국 방위군의 상징이자 완벽한 규율을 갖춘 정통 밀리터리 연대입니다. 보병과 리만 러스 전차의 정석 제병협동 전술이 일품입니다.", tags: ["#카디아는서있다", "#제병협동", "#정통밀리터리"], profile: { melee: 3, shoot: 10, horde: 9, elite: 4, tank: 7, speed: 5, tricks: 5, stealth: 4, fire: 8, zeal: 7, tech: 7 } },
+          { id: "krieg", name: "데스 코어 오브 크리그", en: "Death Korps of Krieg", tier: "공식 인기 연대", tierClass: "badge-supp", color: "#4e5b66", quote: "삶 속에서 전쟁을, 죽음 속에서 속죄를!", short: "방독면·참호전 + 끝없는 포격과 불굴의 소모전", desc: "1차 세계대전 참호전 감성의 최고 인기 연대! 공포를 모르고 포격과 야전삽으로 밀고 나가는 암울하고 장엄한 공성·소모전이 매력입니다.", tags: ["#방독면감성", "#참호공성전", "#포병폭격"], profile: { melee: 4, shoot: 9, horde: 10, elite: 3, tank: 9, speed: 3, tricks: 3, stealth: 2, fire: 10, zeal: 10, tech: 5 } },
+          { id: "catachan", name: "카타찬 정글 파이터", en: "Catachan Jungle Fighters", tier: "공식 인기 연대", tierClass: "badge-lore", color: "#3d6b35", quote: "정글에선 우리가 포식자다.", short: "람보 감성 정글 게릴라 + 매복·화염·근접 특화", desc: "죽음의 정글 행성 출신 근육질 베테랑들! 정찰, 함정, 화염방사기와 정글도로 적을 기습하는 야성적인 게릴라 연대입니다.", tags: ["#정글게릴라", "#매복과화염", "#람보감성"], profile: { melee: 7, shoot: 7, horde: 8, elite: 4, tank: 5, speed: 8, tricks: 7, stealth: 10, fire: 8, zeal: 4, tech: 3 } },
+          { id: "scions", name: "밀리타룸 템페스투스 (사이온)", en: "Militarum Tempestus", tier: "공식 특수부대", tierClass: "badge-lore", color: "#2b4263", quote: "하늘에서 강하해 지휘부를 섬멸한다.", short: "강하 특수부대 + 핫샷 라스건 정밀 타격", desc: "발키리 수송기와 공수 강하로 적 후방에 내려와 고화력 정밀 사격으로 목표를 제거하는 제국 최정예 인간 특수부대입니다.", tags: ["#공수특수부대", "#정예화력", "#기습강하"], profile: { melee: 4, shoot: 9, horde: 4, elite: 9, tank: 5, speed: 9, tricks: 8, stealth: 8, fire: 6, zeal: 7, tech: 9 } }
+        ]
       },
       {
         id: "sororitas", name: "아뎁타 소로리타스", en: "Adepta Sororitas", side: "imperium", sideKr: "인류 제국", emoji: "🔥",
@@ -535,7 +1052,14 @@
         short: "기적 주사위 + 화염·멜타 중근거리 폭딜",
         desc: "미리 확보한 '기적 주사위'로 결정적인 순간에 주사위 운을 지배하는 전술적 팩션입니다. 화염방사기와 멜타로 중근거리에서 폭발적인 화력을 쏟아붓는 짜릿한 한 방과 고딕 성녀단 감성을 즐기는 분께 추천합니다.",
         tags: ["#기적주사위", "#중근거리폭딜", "#화염과멜타", "#고딕감성"],
-        profile: { melee: 6, shoot: 8, horde: 6, elite: 5, tank: 4, speed: 6, tricks: 9, imp: 10, chaos: 0, xenos: 0 }
+        profile: { melee: 6, shoot: 8, horde: 6, elite: 5, tank: 4, speed: 6, tricks: 9, stealth: 2, fire: 10, zeal: 10, tech: 5, imp: 10, chaos: 0, xenos: 0 },
+        subTitle: "🔥 추천 전투 수녀단 수도회 (Order)",
+        subfactions: [
+          { id: "martyred_lady", name: "아워 마터드 레이디", en: "Order of Our Martyred Lady", tier: "공식 대표 수도회", tierClass: "badge-first", color: "#8c1d24", quote: "순교의 피가 기적을 부른다.", short: "검은 갑주·붉은 망토 + 희생할수록 강해지는 광신 화력", desc: "전투 수녀단의 대표 수도회로, 아군이 쓰러질수록 기적 주사위와 화력이 폭발하는 드라마틱한 신앙 플레이가 강점입니다.", tags: ["#대표수도회", "#순교와기적", "#밸런스화력"], profile: { melee: 6, shoot: 8, horde: 6, elite: 6, tank: 5, speed: 6, tricks: 9, stealth: 2, fire: 9, zeal: 10, tech: 5 } },
+          { id: "bloody_rose", name: "블러디 로즈", en: "Order of the Bloody Rose", tier: "공식 수도회", tierClass: "badge-lore", color: "#c91c22", quote: "분노의 체인소드로 이단을 정화하라!", short: "선홍빛 갑주 + 리펜티아·제피림 초강력 근접 돌격", desc: "가장 호전적이고 광기 어린 근접 특화 수도회입니다. 거대한 체인소드를 든 리펜티아와 점프팩 제피림으로 적을 베어 넘깁니다.", tags: ["#근접광신", "#리펜티아", "#폭발적돌격"], profile: { melee: 10, shoot: 5, horde: 7, elite: 5, tank: 4, speed: 9, tricks: 7, stealth: 2, fire: 7, zeal: 10, tech: 3 } },
+          { id: "valorous_heart", name: "발러러스 하트", en: "Order of the Valorous Heart", tier: "공식 수도회", tierClass: "badge-lore", color: "#33333b", quote: "고통은 신앙을 단련하는 시련일 뿐.", short: "극강의 인내와 방어력 + 흔들리지 않는 전선 유지", desc: "극심한 포화 속에서도 신앙의 힘으로 버텨내는 맷집·방어 특화 수도회입니다.", tags: ["#고행과인내", "#방어특화", "#전선유지"], profile: { melee: 5, shoot: 8, horde: 6, elite: 6, tank: 9, speed: 4, tricks: 7, stealth: 2, fire: 8, zeal: 9, tech: 5 } },
+          { id: "ebon_chalice", name: "에본 챌리스", en: "Order of the Ebon Chalice", tier: "공식 수도회", tierClass: "badge-lore", color: "#e6e2d8", quote: "모든 이단을 정화의 불꽃으로 태워라.", short: "화염방사기 극대화 + 정교한 기적 주사위 제어", desc: "화염 무기의 위력을 극한까지 끌어올리고 기적 주사위를 가장 영리하게 운용하는 화염·전술 특화 수도회입니다.", tags: ["#화염극대화", "#기적제어", "#백색망토"], profile: { melee: 4, shoot: 9, horde: 5, elite: 6, tank: 5, speed: 6, tricks: 10, stealth: 2, fire: 10, zeal: 9, tech: 6 } }
+        ]
       },
       {
         id: "admech", name: "아뎁투스 메카니쿠스", en: "Adeptus Mechanicus", side: "imperium", sideKr: "인류 제국", emoji: "⚙️",
@@ -543,7 +1067,14 @@
         short: "기계교 버프 시너지 + 하이테크 사격전",
         desc: "독특한 스팀펑크·사이버네틱 미학을 지닌 기계교 군단입니다. 교리(Doctrina) 전환과 유닛 간 시너지를 꼼꼼하게 계산하며 전장을 제어하는 두뇌형 사격 플레이어에게 잘 어울립니다.",
         tags: ["#기계교", "#시너지조합", "#하이테크사격", "#전술설계"],
-        profile: { melee: 3, shoot: 9, horde: 7, elite: 5, tank: 5, speed: 6, tricks: 8, imp: 10, chaos: 0, xenos: 0 }
+        profile: { melee: 3, shoot: 9, horde: 7, elite: 5, tank: 5, speed: 6, tricks: 8, stealth: 5, fire: 8, zeal: 6, tech: 10, imp: 10, chaos: 0, xenos: 0 },
+        subTitle: "⚙️ 추천 포지 월드 (Forge World)",
+        subfactions: [
+          { id: "mars", name: "화성 (마스)", en: "Forge World Mars", tier: "공식 대표 포지월드", tierClass: "badge-first", color: "#a62424", quote: "옴니시아의 성지, 모든 기계의 근원.", short: "붉은 로브 + 밸런스 최강의 하이테크 사격 교리", desc: "기계교의 본산! 벨리사리우스 카울과 강력한 사격 시너지, 유연한 교리 전환을 구사하는 정석 포지 월드입니다.", tags: ["#기계교본산", "#정석화력", "#카울"], profile: { melee: 4, shoot: 9, horde: 6, elite: 6, tank: 6, speed: 6, tricks: 8, stealth: 3, fire: 8, zeal: 7, tech: 10 } },
+          { id: "stygies", name: "스타이지스 VIII", en: "Stygies VIII", tier: "공식 포지월드", tierClass: "badge-lore", color: "#2b2b33", quote: "금지된 외계 기술조차 지식의 일부다.", short: "은신·침투 + 원거리 저격·교란 특화", desc: "이단 심문소 몰래 외계 기술을 연구하는 비밀주의 포지 월드입니다. 은신 전개와 원거리 저격 교란에 탁월합니다.", tags: ["#은신침투", "#외계기술연구", "#저격교란"], profile: { melee: 3, shoot: 9, horde: 6, elite: 6, tank: 4, speed: 8, tricks: 10, stealth: 10, fire: 6, zeal: 3, tech: 10 } },
+          { id: "ryza", name: "라이자", en: "Ryza", tier: "공식 포지월드", tierClass: "badge-lore", color: "#d6681e", quote: "플라즈마의 태양열로 적을 녹여라.", short: "주황 로브 + 플라즈마 폭딜 & 근접 기계전", desc: "오크와의 끝없는 전쟁으로 단련된 호전적 포지 월드! 고출력 플라즈마 무기와 근접 기계 병기 돌격이 일품입니다.", tags: ["#플라즈마특화", "#호전적기계교", "#중근거리폭딜"], profile: { melee: 7, shoot: 8, horde: 6, elite: 6, tank: 6, speed: 6, tricks: 6, stealth: 2, fire: 10, zeal: 6, tech: 9 } },
+          { id: "lucius", name: "루시우스", en: "Lucius", tier: "공식 포지월드", tierClass: "badge-lore", color: "#5c4d3c", quote: "행성 자체가 거대한 기계 요새다.", short: "텔레포트 기습 + 단단한 중장갑 방어", desc: "고대 텔레포트 기술과 초합금 장갑으로 무장해 적의 사격을 버텨내며 핵심 유닛을 기습 배치하는 방어·텔레포트 특화입니다.", tags: ["#텔레포트", "#초합금방어", "#거대기계"], profile: { melee: 4, shoot: 8, horde: 5, elite: 7, tank: 9, speed: 6, tricks: 8, stealth: 4, fire: 7, zeal: 5, tech: 10 } }
+        ]
       },
       {
         id: "imperial_knights", name: "임페리얼 나이트", en: "Imperial Knights", side: "imperium", sideKr: "인류 제국", emoji: "🤖",
@@ -551,7 +1082,13 @@
         short: "거대 메카 워커 소수 정예 + 압도적 화력",
         desc: "보병 대신 거대한 워커(기사) 몇 대만으로 전장을 장악하는 로망 가득한 팩션입니다. 소수의 초대형 유닛으로 시원한 사격과 묵직한 근접전을 동시에 펼치며 시선을 사로잡고 싶다면 완벽합니다.",
         tags: ["#거대로봇", "#초소수모델", "#화력로망", "#압도적비주얼"],
-        profile: { melee: 7, shoot: 9, horde: 1, elite: 10, tank: 10, speed: 6, tricks: 3, imp: 10, chaos: 0, xenos: 0 }
+        profile: { melee: 7, shoot: 9, horde: 1, elite: 10, tank: 10, speed: 6, tricks: 3, stealth: 1, fire: 9, zeal: 8, tech: 7, imp: 10, chaos: 0, xenos: 0 },
+        subTitle: "🤖 추천 기사 가문 (Knight House)",
+        subfactions: [
+          { id: "house_terryn", name: "하우스 테린", en: "House Terryn", tier: "공식 기사 가문", tierClass: "badge-first", color: "#1d4b91", quote: "명예로운 돌격으로 전장을 가른다!", short: "파랑·금색 정통 기사단 + 고속 근접 돌격", desc: "가장 유명한 정통 기사도 가문으로, 거대 체인소드를 휘두르며 압도적인 속도로 돌격하는 영웅적 기사 플레이에 최적입니다.", tags: ["#정통기사도", "#거대돌격", "#영웅로망"], profile: { melee: 9, shoot: 7, horde: 1, elite: 10, tank: 9, speed: 8, tricks: 3, stealth: 1, fire: 7, zeal: 9, tech: 6 } },
+          { id: "house_taranis", name: "하우스 타라니스", en: "House Taranis", tier: "공식 기사 가문", tierClass: "badge-lore", color: "#a82424", quote: "화성의 강철은 쓰러져도 다시 일어난다.", short: "기계교 동맹 + 극강 맷집과 원거리 중화기", desc: "인류 최초의 기사 가문이자 기계교의 충실한 동맹! 압도적인 내구력과 중화기 사격으로 전장을 지배합니다.", tags: ["#기계교동맹", "#중화기사격", "#불굴내구"], profile: { melee: 6, shoot: 10, horde: 1, elite: 10, tank: 10, speed: 5, tricks: 4, stealth: 1, fire: 10, zeal: 6, tech: 10 } },
+          { id: "freeblade", name: "프리블레이드 (방랑 기사)", en: "Freeblades", tier: "공식 설정 분파", tierClass: "badge-lore", color: "#c9a236", quote: "가문에 얽매이지 않는 고독한 거인.", short: "나만의 커스텀 도색 + 자유로운 개성 조합", desc: "가문을 떠나 홀로 싸우는 방랑 기사들! 각 기체마다 원하는 색과 설정을 부여해 나만의 드림팀을 꾸미고 싶다면 최고입니다.", tags: ["#커스텀자유도", "#방랑기사", "#개성만점"], profile: { melee: 8, shoot: 8, horde: 1, elite: 10, tank: 9, speed: 7, tricks: 6, stealth: 3, fire: 8, zeal: 7, tech: 7 } }
+        ]
       },
       {
         id: "grey_knights", name: "그레이 나이트", en: "Grey Knights", side: "imperium", sideKr: "인류 제국", emoji: "✨",
@@ -559,39 +1096,78 @@
         short: "전장 텔레포트 기동 + 사이킥 정예 기사단",
         desc: "매 턴 아군 정예 분대를 전장 어디로든 순간이동시키며 적의 허점을 찌르는 악마 사냥꾼 기사단입니다. 단단한 터미네이터 갑주와 사이킥 기동전을 동시에 즐기는 스마트한 엘리트 플레이어에게 적합합니다.",
         tags: ["#순간이동", "#사이킥전사", "#엘리트기동", "#악마사냥꾼"],
-        profile: { melee: 8, shoot: 6, horde: 2, elite: 9, tank: 8, speed: 9, tricks: 9, imp: 10, chaos: 0, xenos: 0 }
+        profile: { melee: 8, shoot: 6, horde: 2, elite: 9, tank: 8, speed: 9, tricks: 9, stealth: 6, fire: 6, zeal: 9, tech: 8, imp: 10, chaos: 0, xenos: 0 },
+        subTitle: "✨ 추천 그레이 나이트 브라더후드 특화",
+        subfactions: [
+          { id: "gk_paladins", name: "팔라딘 & 터미네이터 브라더후드", en: "Paladin Brotherhood", tier: "공식 정예 편성", tierClass: "badge-first", color: "#aeb8c4", quote: "은빛 성벽이 악마의 파도를 꺾는다.", short: "최정예 은빛 터미네이터 + 텔레포트 근접 압박", desc: "그레이 나이트 최상위 엘리트인 팔라딘과 터미네이터로 전장을 순간이동하며 묵직하게 짓누르는 정석 정예 편성입니다.", tags: ["#은빛터미네이터", "#텔레포트탱커", "#최정예"], profile: { melee: 9, shoot: 6, horde: 1, elite: 10, tank: 10, speed: 8, tricks: 8, stealth: 4, fire: 5, zeal: 9, tech: 8 } },
+          { id: "gk_purifiers", name: "퓨리파이어 오더 (크로우)", en: "Purifier Order", tier: "공식 성기사단", tierClass: "badge-lore", color: "#eef2f7", quote: "정화의 불꽃이 부정한 영혼을 태운다.", short: "순백 투구 + 광역 사이킥 화염 폭딜", desc: "가장 순결한 영혼을 지닌 퓨리파이어들이 정화의 화염(Purifying Flame)으로 적 보병을 순식간에 태워버리는 화력 특화입니다.", tags: ["#정화의화염", "#사이킥폭딜", "#순백투구"], profile: { melee: 8, shoot: 8, horde: 2, elite: 9, tank: 7, speed: 8, tricks: 9, stealth: 4, fire: 10, zeal: 10, tech: 7 } },
+          { id: "gk_interceptors", name: "인터셉터 스트라이크 포스", en: "Interceptor Strike Force", tier: "공식 기동 편성", tierClass: "badge-lore", color: "#7f96ad", quote: "눈 깜짝할 사이에 적의 등 뒤에 서 있다.", short: "초고속 텔레포트팩 + 치고 빠지는 전장 지배", desc: "개인용 텔레포트팩을 장비해 지형을 무시하고 전장을 누비며 상대를 완벽히 농락하는 초고속 기동 전술입니다.", tags: ["#초고속텔레포트", "#치고빠지기", "#전장지배"], profile: { melee: 8, shoot: 6, horde: 2, elite: 8, tank: 6, speed: 10, tricks: 10, stealth: 8, fire: 4, zeal: 7, tech: 9 } }
+        ]
       },
       {
         id: "csm", name: "카오스 스페이스 마린", en: "Chaos Space Marines", side: "chaos", sideKr: "카오스", emoji: "🔱",
         quote: "은하계여, 불타올라라!",
-        short: "하이리스크 하이리턴 '어둠의 계약' 공격형 군단",
-        desc: "어둠의 계약(Dark Pact)으로 리스크를 감수하는 대신 폭발적인 추가 데미지를 끌어내는 공격적 올라운더입니다. 사격과 근접 모두 매섭고, 과감한 승부수와 다크 판타지 간지를 좋아하는 분께 딱 맞습니다.",
-        tags: ["#하이리스크하이리턴", "#공격적올라운더", "#어둠의계약", "#다크간지"],
-        profile: { melee: 8, shoot: 7, horde: 5, elite: 7, tank: 6, speed: 7, tricks: 7, imp: 0, chaos: 10, xenos: 0 }
+        short: "6대 트레이터 군단·워밴드로 나뉘는 어둠의 공격형 군단",
+        desc: "어둠의 계약(Dark Pact)으로 리스크를 감수하는 대신 폭발적인 화력을 끌어내는 공격적 군단입니다. 블랙 리전, 아이언 워리어, 나이트 로드, 워드 베어러, 알파 리전, 레드 커세어 중 내 성향에 딱 맞는 군단을 만나보세요!",
+        tags: ["#어둠의계약", "#6대트레이터군단", "#하이리스크하이리턴", "#다크간지"],
+        profile: { melee: 8, shoot: 7, horde: 5, elite: 7, tank: 6, speed: 7, tricks: 7, stealth: 6, fire: 6, zeal: 6, tech: 6, imp: 0, chaos: 10, xenos: 0 },
+        subTitle: "🔱 너에게 딱 맞는 카오스 마린 군단 / 워밴드",
+        subfactions: CSM_LEGIONS
       },
       {
         id: "death_guard", name: "데스 가드", en: "Death Guard", side: "chaos", sideKr: "카오스", emoji: "☣️",
         quote: "부패는 피할 수 없으며, 우리는 결코 쓰러지지 않는다.",
         short: "극강의 맷집 + 역병 오라 디버프 진격",
         desc: "속도는 느리지만 웬만한 화력으로는 흠집조차 내기 힘든 불굴의 탱커 군단입니다. 주변 적의 방어력과 스탯을 깎는 역병 오라로 서서히 숨통을 조여가는 묵직한 장기전 스타일에 최적화되어 있습니다.",
-        tags: ["#극강탱커", "#디버프오라", "#느리지만강력", "#장기전지배"],
-        profile: { melee: 7, shoot: 6, horde: 5, elite: 7, tank: 10, speed: 2, tricks: 6, imp: 0, chaos: 10, xenos: 0 }
+        tags: ["#4대신전속군단", "#극강탱커", "#디버프오라", "#장기전지배"],
+        profile: { melee: 7, shoot: 6, horde: 5, elite: 7, tank: 10, speed: 2, tricks: 6, stealth: 2, fire: 8, zeal: 7, tech: 5, imp: 0, chaos: 10, xenos: 0 },
+        subTitle: "☣️ 추천 데스 가드 역병 중대 (Plague Company)",
+        subfactions: [
+          { id: "dg_harbingers", name: "1중대: 하빈저 (타이푸스)", en: "The Harbingers", tier: "공식 역병 중대", tierClass: "badge-traitor", color: "#5e7044", quote: "역병 좀비의 바다가 모든 것을 집어삼킨다.", short: "폭스워커 좀비 물량 + 근접 역병 전파", desc: "타이푸스가 이끄는 1중대로, 끝없는 폭스워커 좀비 떼와 터미네이터가 함께 밀고 들어오는 공포의 물량·근접 스타일입니다.", tags: ["#좀비물량", "#타이푸스", "#근접역병"], profile: { melee: 8, shoot: 4, horde: 10, elite: 6, tank: 9, speed: 3, tricks: 6, stealth: 2, fire: 6, zeal: 9, tech: 3 } },
+          { id: "dg_inexorable", name: "2중대: 인엑서러블", en: "The Inexorable", tier: "공식 역병 중대", tierClass: "badge-traitor", color: "#6d7d57", quote: "강철조차 녹슬어 부서지리라.", short: "역병 전차·중화기 포격 + 방어구 부식", desc: "플레이그버스트 크롤러와 기계화 화력으로 적의 장갑을 녹여버리며 천천히 전진하는 공성·사격 특화 중대입니다.", tags: ["#역병포병", "#기갑화력", "#장갑부식"], profile: { melee: 5, shoot: 9, horde: 4, elite: 7, tank: 10, speed: 2, tricks: 5, stealth: 2, fire: 10, zeal: 6, tech: 8 } },
+          { id: "dg_mortarion", name: "모타리온의 선택 (데스슈라우드)", en: "Mortarion's Chosen", tier: "공식 역병 중대", tierClass: "badge-traitor", color: "#7d875c", quote: "프라이마크의 낫 앞에 살아남을 자는 없다.", short: "데스슈라우드 터미네이터 + 화염·독극물 정예", desc: "초정예 터미네이터와 역병 화염방사기로 근중거리에서 적을 녹여버리는 불멸의 엘리트 스타일입니다.", tags: ["#데스슈라우드", "#초정예탱커", "#독화염"], profile: { melee: 8, shoot: 7, horde: 3, elite: 10, tank: 10, speed: 3, tricks: 6, stealth: 2, fire: 9, zeal: 8, tech: 6 } }
+        ]
       },
       {
         id: "world_eaters", name: "월드 이터", en: "World Eaters", side: "chaos", sideKr: "카오스", emoji: "🪓",
         quote: "피의 신에게 피를! 해골 옥좌에 해골을!",
         short: "100% 광폭 돌격 + 최강의 근접 학살",
         desc: "복잡한 사격전 따위는 집어치우고 초고속으로 적진에 돌진해 체인액스로 갈아버리는 순수 근접 광전사 군단입니다. 시원시원한 돌격과 화끈한 난전, 압도적인 근접 화력을 원한다면 단연 1순위입니다.",
-        tags: ["#극강근접", "#광폭돌격", "#단순명쾌", "#피와해골"],
-        profile: { melee: 10, shoot: 1, horde: 4, elite: 8, tank: 7, speed: 9, tricks: 3, imp: 0, chaos: 10, xenos: 0 }
+        tags: ["#4대신전속군단", "#극강근접", "#광폭돌격", "#피와해골"],
+        profile: { melee: 10, shoot: 1, horde: 4, elite: 8, tank: 7, speed: 9, tricks: 3, stealth: 1, fire: 4, zeal: 10, tech: 2, imp: 0, chaos: 10, xenos: 0 },
+        subTitle: "🪓 추천 월드 이터 워밴드 스타일",
+        subfactions: [
+          { id: "we_berzerkers", name: "베르세르커 워밴드 (칸의 도살자)", en: "Berzerker Warband", tier: "공식 대표 워밴드", tierClass: "badge-traitor", color: "#a6171c", quote: "피가 흐르기만 하면 누구의 피든 상관없다!", short: "코른 버저커 보병 대돌격 + 체인액스 폭풍", desc: "배신자 칸과 수많은 코른 버저커들이 수송선에서 쏟아져 나와 적진을 피바다로 만드는 정통 광전사 스타일입니다.", tags: ["#버저커돌격", "#배신자칸", "#화끈한난전"], profile: { melee: 10, shoot: 2, horde: 7, elite: 7, tank: 7, speed: 9, tricks: 3, stealth: 1, fire: 4, zeal: 10, tech: 2 } },
+          { id: "we_eightbound", name: "에잇바운드 & 앙그론의 분노", en: "Eightbound Slaughter", tier: "공식 정예 편성", tierClass: "badge-traitor", color: "#751014", quote: "여덟 악마의 힘이 육신을 찢고 솟구친다!", short: "악마 빙의 초정예 + 앙그론 부활 폭주", desc: "악마가 빙의된 에잇바운드와 데몬 프라이마크 앙그론으로 적의 중장갑·괴수까지 단칼에 찢어버리는 초정예 학살 편성입니다.", tags: ["#앙그론", "#에잇바운드", "#초정예근접"], profile: { melee: 10, shoot: 1, horde: 2, elite: 10, tank: 8, speed: 10, tricks: 3, stealth: 2, fire: 3, zeal: 10, tech: 2 } },
+          { id: "we_daemonkin", name: "코른 데몬킨 (피의 사냥꾼)", en: "Khorne Daemonkin", tier: "공식 설정 워밴드", tierClass: "badge-lore", color: "#8c261c", quote: "해골의 주인이 직접 전장에 강림한다.", short: "마린 + 블러드레터·저거너트 기병 혼합", desc: "카오스 마린과 코른의 악마들이 한데 어우러져 무자비하게 전장을 휩쓰는 야성적 혼합 군단입니다.", tags: ["#악마혼합", "#저거너트기병", "#피의축제"], profile: { melee: 10, shoot: 1, horde: 6, elite: 8, tank: 7, speed: 9, tricks: 4, stealth: 1, fire: 5, zeal: 10, tech: 2 } }
+        ]
       },
       {
         id: "thousand_sons", name: "사우전드 선즈", en: "Thousand Sons", side: "chaos", sideKr: "카오스", emoji: "🔮",
         quote: "모든 것은 먼지일 뿐, 지식만이 힘이다.",
         short: "마법(사이킥) 콤보 + 정교한 전술 운영",
         desc: "카발 포인트와 다채로운 사이킥 주문을 조합해 전장을 마법으로 지배하는 두뇌파 군단입니다. 치밀한 자원 관리와 화려한 마법 콤보로 상대를 농락하는 전략적인 플레이를 즐기는 분께 강력 추천합니다.",
-        tags: ["#마법콤보", "#두뇌플레이", "#사이킥화력", "#이집트신비"],
-        profile: { melee: 4, shoot: 9, horde: 3, elite: 8, tank: 7, speed: 5, tricks: 10, imp: 0, chaos: 10, xenos: 0 }
+        tags: ["#4대신전속군단", "#마법콤보", "#두뇌플레이", "#이집트신비"],
+        profile: { melee: 4, shoot: 9, horde: 3, elite: 8, tank: 7, speed: 5, tricks: 10, stealth: 5, fire: 8, zeal: 6, tech: 10, imp: 0, chaos: 10, xenos: 0 },
+        subTitle: "🔮 추천 사우전드 선즈 마법 교단 (Cult)",
+        subfactions: [
+          { id: "ts_magic", name: "컬트 오브 매직", en: "Cult of Magic", tier: "공식 마법 교단", tierClass: "badge-traitor", color: "#1d6ba3", quote: "워프의 불꽃으로 현실을 재창조한다.", short: "극강의 사이킥 폭딜 + 마그누스의 마법 폭격", desc: "압도적인 사이킥 화력과 워프 화염으로 적의 방어를 무시하고 녹여버리는 순수 마법 폭딜 교단입니다.", tags: ["#사이킥폭딜", "#워프화염", "#마그누스"], profile: { melee: 4, shoot: 10, horde: 3, elite: 9, tank: 7, speed: 5, tricks: 10, stealth: 3, fire: 10, zeal: 7, tech: 10 } },
+          { id: "ts_duplicity", name: "컬트 오브 듀플리시티", en: "Cult of Duplicity", tier: "공식 마법 교단", tierClass: "badge-traitor", color: "#2b8a82", quote: "네가 본 것은 모두 환상일 뿐.", short: "순간이동·환영·기만 전술 최강", desc: "아군 분대를 전장 곳곳으로 순간이동시키고 가짜 미끼로 상대를 완벽하게 속이는 최고 난이도 트릭 교단입니다.", tags: ["#순간이동", "#환영과기만", "#고수향트릭"], profile: { melee: 4, shoot: 8, horde: 3, elite: 8, tank: 6, speed: 9, tricks: 10, stealth: 9, fire: 6, zeal: 5, tech: 10 } },
+          { id: "ts_time", name: "컬트 오브 타임", en: "Cult of Time", tier: "공식 마법 교단", tierClass: "badge-traitor", color: "#b38b2d", quote: "시간을 되돌려 쓰러진 전사를 다시 일으킨다.", short: "루브릭 마린·터미네이터 부활 + 불굴의 유지력", desc: "시간 마법으로 쓰러진 루브릭 마린과 스캐럽 터미네이터를 되살려 끈질기게 전선을 지키는 유지력 특화 교단입니다.", tags: ["#시간역행", "#불사터미네이터", "#유지력"], profile: { melee: 5, shoot: 8, horde: 3, elite: 9, tank: 10, speed: 4, tricks: 9, stealth: 4, fire: 6, zeal: 6, tech: 10 } }
+        ]
+      },
+      {
+        id: "emperors_children", name: "엠퍼러스 칠드런", en: "Emperor's Children", side: "chaos", sideKr: "카오스", emoji: "🎸",
+        quote: "완벽한 쾌락과 파괴의 교향곡을 연주하라!",
+        short: "슬라네쉬 초고속 검술 + 소닉(음파) 화력",
+        desc: "완벽함과 극한의 감각을 추구하는 슬라네쉬의 3군단입니다. 번개 같은 스피드의 결투가 검술과 고막을 찢는 노이즈 마린의 음파 무기를 결합해 화려하고 잔혹한 스타일리시 전투를 펼칩니다.",
+        tags: ["#4대신전속군단", "#초고속검술", "#노이즈마린", "#스타일리시"],
+        profile: { melee: 9, shoot: 7, horde: 3, elite: 8, tank: 4, speed: 10, tricks: 8, stealth: 5, fire: 7, zeal: 8, tech: 5, imp: 0, chaos: 10, xenos: 0 },
+        subTitle: "🎸 추천 엠퍼러스 칠드런 워밴드 특화",
+        subfactions: [
+          { id: "ec_noise", name: "카코포니 (노이즈 마린)", en: "The Kakophoni", tier: "공식 특화 분파", tierClass: "badge-traitor", color: "#c23892", quote: "침묵은 죄악이다! 음파의 폭풍을 울려라!", short: "소닉 블래스터·블래스트마스터 음파 폭격", desc: "적의 엄폐와 방어를 찢어버리는 화려한 음파 무기로 중근거리를 초토화하는 사격·화력 중심 편성입니다.", tags: ["#노이즈마린", "#음파화력", "#화려한광기"], profile: { melee: 6, shoot: 10, horde: 4, elite: 7, tank: 4, speed: 8, tricks: 7, stealth: 2, fire: 10, zeal: 8, tech: 6 } },
+          { id: "ec_blades", name: "플로리스 블레이드 (결투가단)", en: "Flawless Blades", tier: "공식 특화 분파", tierClass: "badge-traitor", color: "#7a1f66", quote: "단 한 번의 빈틈도 허락하지 않는 완벽한 검격.", short: "초고속 선공 근접전 + 영웅 1:1 결투 학살", desc: "루시우스와 검술 달인들이 눈보다 빠른 속도로 파고들어 적의 정예와 영웅을 우아하게 베어 넘기는 근접 암살 편성입니다.", tags: ["#완벽검술", "#초고속선공", "#영웅결투"], profile: { melee: 10, shoot: 4, horde: 2, elite: 9, tank: 4, speed: 10, tricks: 8, stealth: 7, fire: 4, zeal: 9, tech: 4 } }
+        ]
       },
       {
         id: "chaos_daemons", name: "카오스 데몬", en: "Chaos Daemons", side: "chaos", sideKr: "카오스", emoji: "👹",
@@ -599,7 +1175,27 @@
         short: "워프 급습(딥스트라이크) + 4대 신 거대 악마",
         desc: "그림자 영역을 펼쳐 적 코앞에 거대 악마들을 소환하는 공포의 군단입니다. 코른·젠취·너글·슬라네쉬 4대 신의 개성 넘치는 악마들을 취향껏 조합해 예측 불가능한 급습전을 펼칠 수 있습니다.",
         tags: ["#악마군단", "#기습소환", "#거대몬스터", "#4대신조합"],
-        profile: { melee: 9, shoot: 4, horde: 6, elite: 8, tank: 7, speed: 8, tricks: 8, imp: 0, chaos: 10, xenos: 0 }
+        profile: { melee: 9, shoot: 4, horde: 6, elite: 8, tank: 7, speed: 8, tricks: 8, stealth: 5, fire: 6, zeal: 9, tech: 3, imp: 0, chaos: 10, xenos: 0 },
+        subTitle: "👹 추천 카오스 4대 신 악마 군세",
+        subfactions: [
+          { id: "daemon_khorne", name: "코른의 피의 군단", en: "Legions of Khorne", tier: "공식 4대 신", tierClass: "badge-traitor", color: "#b31b1b", quote: "블러드써스터의 날개가 하늘을 덮는다!", short: "거대 악마 근접 파괴 + 직관적 돌격", desc: "블러드써스터와 블러드레터가 적 코앞에 소환되어 압도적 완력으로 전장을 찢어버리는 순수 근접 악마 군세입니다.", tags: ["#블러드써스터", "#순수근접", "#파괴의신"], profile: { melee: 10, shoot: 1, horde: 6, elite: 8, tank: 7, speed: 8, tricks: 4, stealth: 2, fire: 6, zeal: 10, tech: 1 } },
+          { id: "daemon_tzeentch", name: "젠취의 변화 군단", en: "Scintillating Legions", tier: "공식 4대 신", tierClass: "badge-traitor", color: "#2b6cd4", quote: "모든 운명은 변화의 주인이 설계했다.", short: "화려한 마법 사격 + 분열·트릭 플레이", desc: "로드 오브 체인지와 플레이머, 호러들이 화려한 워프 불꽃과 마법 트릭으로 전장을 교란하는 원거리·두뇌파 악마 군세입니다.", tags: ["#마법사격", "#운명조작", "#트릭스터"], profile: { melee: 3, shoot: 9, horde: 7, elite: 7, tank: 5, speed: 8, tricks: 10, stealth: 6, fire: 9, zeal: 7, tech: 8 } },
+          { id: "daemon_nurgle", name: "너글의 역병 군단", en: "Plague Legions", tier: "공식 4대 신", tierClass: "badge-traitor", color: "#5c7a38", quote: "할아버지 너글의 축복은 영원하리라.", short: "그레이트 언클린 원 + 죽지 않는 극강 맷집", desc: "거대한 역병 악마와 플레이그베어러들이 어마어마한 체력과 재생력으로 거점을 절대 내주지 않는 불사 탱커 군세입니다.", tags: ["#극강맷집", "#거점지배", "#역병축복"], profile: { melee: 7, shoot: 3, horde: 8, elite: 7, tank: 10, speed: 3, tricks: 6, stealth: 2, fire: 4, zeal: 8, tech: 2 } },
+          { id: "daemon_slaanesh", name: "슬라네쉬의 쾌락 군단", en: "Legions of Excess", tier: "공식 4대 신", tierClass: "badge-traitor", color: "#b8459e", quote: "고통과 환희의 경계에서 춤을 춰라.", short: "전장 최고 스피드 + 현란한 근접 암살", desc: "키퍼 오브 시크릿과 데모네트들이 번개 같은 속도로 적을 유혹하고 찢어버리는 초고속 기동·암살 악마 군세입니다.", tags: ["#초고속기동", "#암살악마", "#현란함"], profile: { melee: 10, shoot: 2, horde: 6, elite: 7, tank: 3, speed: 10, tricks: 9, stealth: 7, fire: 3, zeal: 8, tech: 2 } }
+        ]
+      },
+      {
+        id: "chaos_knights", name: "카오스 나이트", en: "Chaos Knights", side: "chaos", sideKr: "카오스", emoji: "🦾",
+        quote: "공포의 강철 거인들이 제국의 성벽을 짓밟는다.",
+        short: "타락한 거대 메카 + 공포 오라 & 워독 편대",
+        desc: "임페리얼 나이트의 타락한 대척점! 뿔과 사슬로 뒤덮인 거대 타이탄급 워커와 날렵한 '워독' 편대가 전장에 공포(배틀쇼크)를 퍼뜨리며 짓밟는 다크 메카 팩션입니다.",
+        tags: ["#다크메카", "#공포오라", "#워독편대", "#압도적비주얼"],
+        profile: { melee: 8, shoot: 8, horde: 1, elite: 10, tank: 9, speed: 7, tricks: 6, stealth: 2, fire: 9, zeal: 7, tech: 6, imp: 0, chaos: 10, xenos: 0 },
+        subTitle: "🦾 추천 카오스 나이트 타락 가문",
+        subfactions: [
+          { id: "ck_herpetrax", name: "하우스 헤르페트락스", en: "House Herpetrax", tier: "공식 타락 가문", tierClass: "badge-traitor", color: "#3d3f42", quote: "제국의 빛을 밟아 꺼뜨려라!", short: "압도적 체력과 근접 파괴의 거대 기사단", desc: "가장 악명 높은 타락 가문 중 하나로, 거대한 어보미넌트·램페이지 나이트가 정면에서 모든 것을 분쇄합니다.", tags: ["#거대근접", "#최강파괴력", "#타락가문"], profile: { melee: 9, shoot: 7, horde: 1, elite: 10, tank: 10, speed: 7, tricks: 5, stealth: 2, fire: 8, zeal: 8, tech: 5 } },
+          { id: "ck_dreadblade", name: "워독 팩 & 드레드블레이드", en: "War Dog Pack / Dreadblades", tier: "공식 설정 분파", tierClass: "badge-lore", color: "#7a2323", quote: "사냥개 무리가 먹잇감을 사방에서 포위한다.", short: "기동성 높은 워독 다수 편성 + 전장 장악", desc: "중형 워커인 '워독'들을 떼로 몰고 다니며 빠른 속도와 화력으로 전장을 유린하는 실전 최강 스타일입니다.", tags: ["#워독편대", "#고속메카", "#전장유린"], profile: { melee: 7, shoot: 9, horde: 3, elite: 9, tank: 8, speed: 9, tricks: 7, stealth: 4, fire: 9, zeal: 6, tech: 7 } }
+        ]
       },
       {
         id: "orks", name: "오크", en: "Orks", side: "xenos", sideKr: "외계인", emoji: "💥",
@@ -607,7 +1203,14 @@
         short: "유쾌한 물량 돌격 + 화끈한 WAAAGH 폭발력",
         desc: "승패를 떠나 전장 자체가 축제인 워해머 최고의 유쾌한 군단입니다. 엄청난 수의 보병과 폭주 차량을 몰고 'WAAAGH!'를 외치며 한 턴에 폭발적인 돌격을 감행하는 시원한 플레이가 매력입니다.",
         tags: ["#WAAAGH", "#물량돌격", "#유쾌한난전", "#개성만점"],
-        profile: { melee: 9, shoot: 4, horde: 10, elite: 2, tank: 5, speed: 7, tricks: 4, imp: 0, chaos: 0, xenos: 10 }
+        profile: { melee: 9, shoot: 4, horde: 10, elite: 2, tank: 5, speed: 7, tricks: 4, stealth: 3, fire: 7, zeal: 8, tech: 3, imp: 0, chaos: 0, xenos: 10 },
+        subTitle: "💥 추천 오크 클랜 (Klan)",
+        subfactions: [
+          { id: "ork_goffs", name: "고프 (Goffs)", tier: "공식 오크 클랜", en: "Goffs", tierClass: "badge-first", color: "#2b2b2b", quote: "가장 크고 가장 단단한 놈이 대장이다!", short: "검은 갑주·체크무늬 + 순수 물량 근접 학살", desc: "가즈쿨 스라카가 속한 오크 최대의 근접 클랜! 오크 보이즈 대군이 몰려들어 순수 완력으로 모든 걸 때려 부숩니다.", tags: ["#가즈쿨", "#순수근접", "#보이즈대군"], profile: { melee: 10, shoot: 2, horde: 10, elite: 3, tank: 7, speed: 6, tricks: 2, stealth: 1, fire: 4, zeal: 9, tech: 2 } },
+          { id: "ork_evilsunz", name: "이블 선즈 (Evil Sunz)", en: "Evil Sunz", tier: "공식 오크 클랜", tierClass: "badge-lore", color: "#c92424", quote: "빨간색은 세 배 빠르다!!", short: "빨간 폭주 바이크·버기·트럭 초고속 돌격", desc: "속도에 미친 스피드 프릭 클랜! 매드맥스 감성의 개조 차량과 바이크 떼로 전장을 폭주하는 재미가 최고입니다.", tags: ["#빨간색은세배빠름", "#매드맥스", "#스피드프릭"], profile: { melee: 8, shoot: 5, horde: 7, elite: 3, tank: 5, speed: 10, tricks: 5, stealth: 2, fire: 7, zeal: 7, tech: 4 } },
+          { id: "ork_badmoons", name: "배드 문즈 (Bad Moons)", en: "Bad Moons", tier: "공식 오크 클랜", tierClass: "badge-lore", color: "#e0b818", quote: "이빨(돈)이 많으면 다카(총)도 제일 크지!", short: "노란 갑주 + 탄막이 하늘을 덮는 다카 사격전", desc: "오크 중 가장 부유해서 온갖 거대 총기와 메가아머를 둘둘 감고 무식한 사격 화력을 퍼붓는 화력 덕후 클랜입니다.", tags: ["#다카화력", "#부자오크", "#중화기난사"], profile: { melee: 5, shoot: 10, horde: 7, elite: 5, tank: 6, speed: 5, tricks: 4, stealth: 1, fire: 10, zeal: 6, tech: 6 } },
+          { id: "ork_bloodaxes", name: "블러드 액스 (Blood Axes)", en: "Blood Axes", tier: "공식 오크 클랜", tierClass: "badge-lore", color: "#5c6b43", quote: "오크도 전술이랑 위장이란 걸 안다고!", short: "코만도 은신·위장·기습 — 오크판 특수부대", desc: "제국 군대를 흉내 내어 위장 도색과 매복, 코만도 침투를 즐기는 교활한 전술파 오크 클랜입니다.", tags: ["#오크코만도", "#은신위장", "#전술오크"], profile: { melee: 7, shoot: 6, horde: 7, elite: 4, tank: 5, speed: 7, tricks: 9, stealth: 10, fire: 5, zeal: 4, tech: 5 } }
+        ]
       },
       {
         id: "tyranids", name: "타이라니드", en: "Tyranids", side: "xenos", sideKr: "외계인", emoji: "🦖",
@@ -615,7 +1218,14 @@
         short: "끝없는 외계 군체(물량 + 거대 괴수) 전장 장악",
         desc: "셀 수 없는 소형 생체 병기 떼부터 집채만 한 괴수까지 원하는 대로 조합할 수 있는 외계 군체입니다. 빠른 전개와 압도적인 점령력으로 전장을 집어삼키는 저그/에일리언 감성을 좋아한다면 최고입니다.",
         tags: ["#거대괴수", "#외계군체", "#전장점령", "#물량과괴수"],
-        profile: { melee: 8, shoot: 6, horde: 9, elite: 5, tank: 6, speed: 7, tricks: 7, imp: 0, chaos: 0, xenos: 10 }
+        profile: { melee: 8, shoot: 6, horde: 9, elite: 5, tank: 6, speed: 7, tricks: 7, stealth: 6, fire: 5, zeal: 5, tech: 4, imp: 0, chaos: 0, xenos: 10 },
+        subTitle: "🦖 추천 하이브 플릿 (Hive Fleet)",
+        subfactions: [
+          { id: "tyr_leviathan", name: "하이브 플릿 레비아탄", en: "Hive Fleet Leviathan", tier: "공식 대표 함대", tierClass: "badge-first", color: "#6e3b8a", quote: "끝없는 군체가 모든 행성을 삼킨다.", short: "보라·상아색 + 시냅스 지휘 & 만능 괴수·물량 조합", desc: "타이라니드의 대표 함대로, 거대 괴수와 소형 군체를 완벽하게 조화시켜 전장을 집어삼키는 정석 올라운더입니다.", tags: ["#대표함대", "#시냅스지휘", "#괴수와물량"], profile: { melee: 8, shoot: 6, horde: 9, elite: 6, tank: 7, speed: 7, tricks: 7, stealth: 4, fire: 5, zeal: 5, tech: 6 } },
+          { id: "tyr_behemoth", name: "하이브 플릿 베히모스", en: "Hive Fleet Behemoth", tier: "공식 함대", tierClass: "badge-lore", color: "#a82424", quote: "거대한 카니펙스의 돌진 앞에 성벽은 무의미하다.", short: "붉은 갑각 + 초대형 괴수(몬스터) 정면 돌파", desc: "소형 병력보다 집채만 한 거대 괴수(카니펙스, 하이브 타이런트) 위주로 정면을 짓밟는 묵직한 괴수 군단입니다.", tags: ["#거대괴수군단", "#정면돌파", "#압도적파괴"], profile: { melee: 10, shoot: 4, horde: 4, elite: 9, tank: 10, speed: 6, tricks: 3, stealth: 2, fire: 5, zeal: 7, tech: 3 } },
+          { id: "tyr_kraken", name: "하이브 플릿 크라켄", en: "Hive Fleet Kraken", tier: "공식 함대", tierClass: "badge-lore", color: "#b8452a", quote: "사방에서 덮치는 초고속 포식자 무리.", short: "초고속 기동 + 릭터·진스틸러 은신 기습", desc: "전장을 순식간에 가로지르는 초고속 돌격과 은신 포식자들의 기습으로 상대를 숨 쉴 틈 없이 몰아붙입니다.", tags: ["#초고속포식", "#은신기습", "#진스틸러"], profile: { melee: 9, shoot: 4, horde: 8, elite: 5, tank: 4, speed: 10, tricks: 8, stealth: 10, fire: 3, zeal: 5, tech: 4 } },
+          { id: "tyr_kronos", name: "하이브 플릿 크로노스", en: "Hive Fleet Kronos", tier: "공식 함대", tierClass: "badge-lore", color: "#2c2433", quote: "워프의 그림자를 찢는 생체 포격.", short: "생체 포병·원거리 사격 + 대(對)사이킥 특화", desc: "근접 대신 거대한 생체 대포와 포격 괴수들로 원거리에서 적을 녹여버리는 사격 특화 하이브 플릿입니다.", tags: ["#생체포격", "#원거리사격", "#대사이킥"], profile: { melee: 4, shoot: 10, horde: 6, elite: 7, tank: 7, speed: 4, tricks: 7, stealth: 4, fire: 9, zeal: 4, tech: 7 } }
+        ]
       },
       {
         id: "necrons", name: "네크론", en: "Necrons", side: "xenos", sideKr: "외계인", emoji: "💀",
@@ -623,7 +1233,14 @@
         short: "불사의 재생 프로토콜 + 안정적인 사격·내구",
         desc: "쓰러진 병사들이 매 턴 끊임없이 다시 일어나는 '재생 프로토콜'로 상대를 절망시키는 고대 기계 제국입니다. 조작이 직관적이면서도 단단하고 안정적인 사격·버티기 플레이를 원한다면 최고의 선택입니다.",
         tags: ["#불사재생", "#고대기계", "#안정적운영", "#끈질긴생존"],
-        profile: { melee: 5, shoot: 8, horde: 6, elite: 7, tank: 10, speed: 4, tricks: 6, imp: 0, chaos: 0, xenos: 10 }
+        profile: { melee: 5, shoot: 8, horde: 6, elite: 7, tank: 10, speed: 4, tricks: 6, stealth: 3, fire: 7, zeal: 4, tech: 10, imp: 0, chaos: 0, xenos: 10 },
+        subTitle: "💀 추천 네크론 왕조 (Dynasty)",
+        subfactions: [
+          { id: "nec_sautekh", name: "소테크 왕조", en: "Sautekh Dynasty", tier: "공식 대표 왕조", tierClass: "badge-first", color: "#2ea85a", quote: "폭풍 군주 이모테크의 위엄 앞에 무릎 꿇어라.", short: "은빛·에메랄드 정통 네크론 + 안정적 사격·재생", desc: "가장 거대하고 균형 잡힌 대표 왕조로, 압도적인 보병 사격선과 끈질긴 재생으로 전장을 지배합니다.", tags: ["#대표왕조", "#정석사격", "#불사전선"], profile: { melee: 5, shoot: 9, horde: 7, elite: 7, tank: 10, speed: 5, tricks: 6, stealth: 3, fire: 7, zeal: 5, tech: 10 } },
+          { id: "nec_mephrit", name: "메프리트 왕조", en: "Mephrit Dynasty", tier: "공식 왕조", tierClass: "badge-lore", color: "#d96b1f", quote: "태양의 분노로 행성을 재로 만든다.", short: "주황 에너지 + 근중거리 초고화력 소각 사격", desc: "항성 파괴 무기를 다루던 화력 특화 왕조! 중근거리에서 적의 장갑을 꿰뚫는 극강의 사격 화력을 뽐냅니다.", tags: ["#태양화력", "#장갑관통", "#화력특화"], profile: { melee: 4, shoot: 10, horde: 5, elite: 8, tank: 8, speed: 5, tricks: 5, stealth: 2, fire: 10, zeal: 4, tech: 10 } },
+          { id: "nec_novokh", name: "노보크 왕조", en: "Novokh Dynasty", tier: "공식 왕조", tierClass: "badge-lore", color: "#a62424", quote: "피의 의식으로 깨어난 강철의 도살자들.", short: "붉은 갑주 + 스코펙 디스트로이어 근접 학살", desc: "네크론 중 드물게 근접전과 학살을 즐기는 호전적 왕조! 칼날 기계 괴물들이 적진을 베어 넘깁니다.", tags: ["#기계근접학살", "#디스트로이어", "#붉은네크론"], profile: { melee: 10, shoot: 5, horde: 5, elite: 8, tank: 8, speed: 8, tricks: 5, stealth: 4, fire: 4, zeal: 7, tech: 8 } },
+          { id: "nec_nihilakh", name: "니힐라크 왕조", en: "Nihilakh Dynasty", tier: "공식 왕조", tierClass: "badge-lore", color: "#2b9c95", quote: "모든 귀중한 것은 내 박물관에 전시될 것이다.", short: "청록·황금(트라진) + 거점 사수 & 유물 트릭", desc: "유명한 수집가 '무한자 트라진'의 왕조! 화려한 청록·금빛 갑주와 끈질긴 거점 방어·전술 트릭이 매력입니다.", tags: ["#트라진", "#박물관수집가", "#거점철벽"], profile: { melee: 5, shoot: 8, horde: 6, elite: 8, tank: 10, speed: 4, tricks: 9, stealth: 4, fire: 6, zeal: 3, tech: 10 } }
+        ]
       },
       {
         id: "aeldari", name: "아엘다리", en: "Aeldari", side: "xenos", sideKr: "외계인", emoji: "⚡",
@@ -631,7 +1248,15 @@
         short: "초고속 기동 + 정밀 고화력 유리대포",
         desc: "몸은 약하지만 번개 같은 기동력과 날카로운 정밀 화력으로 적이 반격하기도 전에 핵심 목표를 제거하는 하이테크 엘프 군단입니다. 섬세한 거리 조절과 테크니컬한 컨트롤에 자신 있는 분께 어울립니다.",
         tags: ["#초고속기동", "#정밀타격", "#유리대포", "#고수향전술"],
-        profile: { melee: 6, shoot: 9, horde: 3, elite: 7, tank: 2, speed: 10, tricks: 9, imp: 0, chaos: 0, xenos: 10 }
+        profile: { melee: 6, shoot: 9, horde: 3, elite: 7, tank: 2, speed: 10, tricks: 9, stealth: 8, fire: 6, zeal: 5, tech: 9, imp: 0, chaos: 0, xenos: 10 },
+        subTitle: "⚡ 추천 아엘다리 크래프트월드 (Craftworld)",
+        subfactions: [
+          { id: "ael_ulthwe", name: "울쓰웨 (Ulthwé)", en: "Craftworld Ulthwé", tier: "공식 크래프트월드", tierClass: "badge-first", color: "#2a2a33", quote: "예언자의 눈은 이미 승리를 보았다.", short: "검은·뼈색 갑주 + 최강 사이커·운명 조작", desc: "엘드라드 울스란이 이끄는 사이커 특화 크래프트월드! 미래 예지와 마법 콤보로 판을 정교하게 설계합니다.", tags: ["#최강사이커", "#운명조작", "#두뇌플레이"], profile: { melee: 5, shoot: 8, horde: 4, elite: 7, tank: 3, speed: 8, tricks: 10, stealth: 6, fire: 6, zeal: 6, tech: 10 } },
+          { id: "ael_bieltan", name: "비엘-탄 (Biel-Tan)", en: "Craftworld Biel-Tan", tier: "공식 크래프트월드", tierClass: "badge-lore", color: "#2b8a4e", quote: "아엘다리 제국의 영광을 되찾으리라!", short: "초록·흰색 + 애스펙트 워리어 정예 전문가 조합", desc: "전투 전문가인 애스펙트 워리어(밴시, 스콜피온, 파이어 드래곤 등)를 총동원해 적의 약점을 완벽히 찌르는 호전적 군단입니다.", tags: ["#애스펙트워리어", "#정예전문가", "#호전적엘프"], profile: { melee: 8, shoot: 9, horde: 3, elite: 9, tank: 3, speed: 9, tricks: 8, stealth: 6, fire: 8, zeal: 8, tech: 8 } },
+          { id: "ael_saimhann", name: "사임-한 (Saim-Hann)", en: "Craftworld Saim-Hann", tier: "공식 크래프트월드", tierClass: "badge-lore", color: "#c92a2a", quote: "바람보다 빠르게 적의 목을 베어라.", short: "붉은 제트바이크 편대 + 워해머 최강 스피드", desc: "야성적인 제트바이크 기수들이 전장을 번개처럼 가르며 치고 빠지는 초고속 기동전 특화 크래프트월드입니다.", tags: ["#제트바이크", "#최강스피드", "#치고빠지기"], profile: { melee: 7, shoot: 8, horde: 3, elite: 7, tank: 3, speed: 10, tricks: 8, stealth: 5, fire: 5, zeal: 6, tech: 8 } },
+          { id: "ael_alaitoc", name: "알라이톡 (Alaitoc)", en: "Craftworld Alaitoc", tier: "공식 크래프트월드", tierClass: "badge-lore", color: "#23539c", quote: "보이지 않는 곳에서 날아온 한 발이 지휘관을 쓰러뜨린다.", short: "레인저 저격수 + 은신·위장·원거리 암살", desc: "은신 망토를 두른 레인저 저격수들이 전장 곳곳에 숨어 적 핵심 인물을 암살하고 교란하는 스텔스 특화입니다.", tags: ["#레인저저격", "#은신교란", "#원거리암살"], profile: { melee: 4, shoot: 9, horde: 3, elite: 7, tank: 2, speed: 8, tricks: 9, stealth: 10, fire: 4, zeal: 4, tech: 9 } },
+          { id: "ael_iyanden", name: "이얀덴 (Iyanden)", en: "Craftworld Iyanden", tier: "공식 크래프트월드", tierClass: "badge-lore", color: "#d9b021", quote: "죽은 영웅들의 영혼이 거대 레이스 가드로 깨어난다.", short: "노란 갑주 + 단단한 레이스 컨스트럭트(유령 로봇)", desc: "유리대포인 아엘다리 중 유일하게 튼튼한 유령 로봇(레이스 가드/레이스 나이트) 위주로 묵직하게 싸우는 크래프트월드입니다.", tags: ["#유령로봇", "#튼튼한엘프", "#레이스나이트"], profile: { melee: 6, shoot: 9, horde: 2, elite: 10, tank: 9, speed: 5, tricks: 6, stealth: 2, fire: 8, zeal: 7, tech: 10 } }
+        ]
       },
       {
         id: "drukhari", name: "드루카리", en: "Drukhari", side: "xenos", sideKr: "외계인", emoji: "🗡️",
@@ -639,7 +1264,13 @@
         short: "극강의 스피드 + 치고 빠지는 잔혹한 암살",
         desc: "고속 수송선을 타고 전장을 가로지르며 적의 약점을 순식간에 베고 사라지는 해적 암살 군단입니다. 아슬아슬한 줄타기와 극단적인 기동·치명타 플레이에서 쾌감을 느끼는 분께 완벽합니다.",
         tags: ["#극강스피드", "#치고빠지기", "#암살특화", "#스릴만점"],
-        profile: { melee: 9, shoot: 6, horde: 5, elite: 5, tank: 1, speed: 10, tricks: 9, imp: 0, chaos: 0, xenos: 10 }
+        profile: { melee: 9, shoot: 6, horde: 5, elite: 5, tank: 1, speed: 10, tricks: 9, stealth: 9, fire: 4, zeal: 5, tech: 6, imp: 0, chaos: 0, xenos: 10 },
+        subTitle: "🗡️ 추천 드루카리 분파 (Kabal / Cult / Coven)",
+        subfactions: [
+          { id: "dru_blackheart", name: "블랙 하트 카발", en: "Kabal of the Black Heart", tier: "공식 대표 카발", tierClass: "badge-first", color: "#1c4a48", quote: "코모라의 절대 지배자 벡트의 음모.", short: "고속 강습선 사격 + 치밀한 독극물 화력", desc: "레이더 고속정에 올라타 맹독 라이플과 다크 랜스로 적을 빠르게 사냥하는 정석 드루카리 해적 스타일입니다.", tags: ["#고속정사격", "#맹독화력", "#코모라패권"], profile: { melee: 6, shoot: 9, horde: 5, elite: 6, tank: 2, speed: 10, tricks: 9, stealth: 8, fire: 6, zeal: 4, tech: 7 } },
+          { id: "dru_strife", name: "컬트 오브 스트라이프 (위치 컬트)", en: "Cult of Strife", tier: "공식 검투사단", tierClass: "badge-lore", color: "#991f48", quote: "전장은 피의 투기장이다!", short: "초고속 검투사 근접 난무 + 아크로바틱 암살", desc: "릴리스 헤스페락스가 이끄는 검투사단! 눈부신 스피드와 근접전으로 적을 농락하며 베어 넘깁니다.", tags: ["#검투사근접", "#릴리스", "#초고속암살"], profile: { melee: 10, shoot: 3, horde: 6, elite: 6, tank: 1, speed: 10, tricks: 8, stealth: 8, fire: 2, zeal: 7, tech: 4 } },
+          { id: "dru_flesh", name: "프로펫츠 오브 플레시 (헤몬쿨루스)", en: "Prophets of Flesh", tier: "공식 생체개조단", tierClass: "badge-lore", color: "#5c4a3d", quote: "살과 뼈는 우리의 예술 재료일 뿐.", short: "그로테스크 생체 괴수 + 드루카리 유일의 맷집 탱커", desc: "매드 사이언티스트 헤몬쿨루스들이 만든 흉측하고 단단한 생체 괴물들로 적의 공격을 버텨내며 짓누릅니다.", tags: ["#생체괴수", "#드루카리탱커", "#매드사이언티스트"], profile: { melee: 8, shoot: 5, horde: 5, elite: 7, tank: 8, speed: 6, tricks: 8, stealth: 5, fire: 4, zeal: 5, tech: 9 } }
+        ]
       },
       {
         id: "tau", name: "타우 제국", en: "T'au Empire", side: "xenos", sideKr: "외계인", emoji: "🎯",
@@ -647,7 +1278,14 @@
         short: "초장거리 정밀 사격 + 첨단 배틀슈트 메카",
         desc: "근접전은 과감히 포기하고, 압도적인 사거리와 첨단 레일건·배틀슈트의 협동 조준으로 적이 다가오기도 전에 지워버리는 최강 사격 팩션입니다. 깔끔한 SF 메카 디자인과 화력전을 사랑한다면 무조건 추천!",
         tags: ["#최강사격", "#SF메카슈트", "#장거리저격", "#협동화력"],
-        profile: { melee: 1, shoot: 10, horde: 5, elite: 7, tank: 5, speed: 8, tricks: 6, imp: 0, chaos: 0, xenos: 10 }
+        profile: { melee: 1, shoot: 10, horde: 5, elite: 7, tank: 5, speed: 8, tricks: 6, stealth: 7, fire: 9, zeal: 4, tech: 10, imp: 0, chaos: 0, xenos: 10 },
+        subTitle: "🎯 추천 타우 셉트 / 분파 (Sept)",
+        subfactions: [
+          { id: "tau_sept", name: "타우 셉트 (본성)", en: "T'au Sept", tier: "공식 대표 셉트", tierClass: "badge-first", color: "#c99a49", quote: "완벽한 협동 조준으로 적을 제압한다.", short: "황토색 정통 타우 + 압도적 사격선과 방어 사격", desc: "타우 제국의 중심이자 협동 화력전의 정석! 완벽한 사격 각과 오버워치로 적이 다가오지도 못하게 지워버립니다.", tags: ["#협동화력", "#정통타우", "#초장거리사격"], profile: { melee: 1, shoot: 10, horde: 6, elite: 7, tank: 5, speed: 7, tricks: 6, stealth: 5, fire: 9, zeal: 5, tech: 10 } },
+          { id: "tau_farsight", name: "파사이트 엔클레이브", en: "Farsight Enclaves", tier: "공식 인기 분파", tierClass: "badge-supp", color: "#a61e24", quote: "에테리얼의 거짓을 거부하고, 내 칼로 길을 연다!", short: "붉은 배틀슈트 + 근중거리 돌격·근접 메카(파사이트)", desc: "붉은 건담 감성의 최고 인기 분파! 타우에서 유일하게 근중거리 배틀슈트 강습과 검술(파사이트 사령관)을 즐기는 열혈 메카 스타일입니다.", tags: ["#붉은메카", "#파사이트", "#근중거리강습"], profile: { melee: 6, shoot: 9, horde: 3, elite: 9, tank: 6, speed: 10, tricks: 6, stealth: 5, fire: 9, zeal: 7, tech: 10 } },
+          { id: "tau_viorla", name: "비오르라 셉트", en: "Vior'la Sept", tier: "공식 셉트", tierClass: "badge-lore", color: "#e6e4de", quote: "망설임 없는 전진과 집중 화력!", short: "순백·붉은 포인트 + 고속 기동 사격전(몬트카)", desc: "가장 호전적이고 빠른 타우 셉트로, 전속력으로 전진하며 브리처와 배틀슈트가 근중거리 폭딜을 쏟아붓습니다.", tags: ["#순백메카", "#고속사격", "#몬트카전술"], profile: { melee: 2, shoot: 10, horde: 6, elite: 7, tank: 5, speed: 9, tricks: 6, stealth: 5, fire: 9, zeal: 6, tech: 10 } },
+          { id: "tau_kroot", name: "크루트 용병단 & 스텔스 부대", en: "Kroot Hunting Pack", tier: "공식 설정 분파", tierClass: "badge-lore", color: "#5c6b49", quote: "야생의 감각과 스텔스 슈트로 사냥한다.", short: "크루트 야수 기습 + 고스트킬 스텔스 은신전", desc: "타우의 동맹 외계인 크루트와 투명 망토 스텔스 슈트로 정글 매복·은신 교란전을 펼치는 이색 스타일입니다.", tags: ["#스텔스슈트", "#크루트사냥", "#은신기습"], profile: { melee: 6, shoot: 7, horde: 8, elite: 4, tank: 4, speed: 9, tricks: 8, stealth: 10, fire: 4, zeal: 3, tech: 7 } }
+        ]
       },
       {
         id: "votann", name: "보탄 연맹", en: "Leagues of Votann", side: "xenos", sideKr: "외계인", emoji: "⛏️",
@@ -655,7 +1293,13 @@
         short: "단단한 스페이스 드워프 + 원한 토큰 중거리 화력",
         desc: "아군을 건드린 적에게 '원한 토큰'을 찍어 더 강력한 화력으로 응징하는 묵직한 우주 드워프 연맹입니다. 튼튼한 중장갑과 묵직한 중거리 화력, 실용적인 SF 장비 감성을 좋아하는 분께 딱입니다.",
         tags: ["#우주드워프", "#원한복수", "#단단한중장갑", "#중거리화력"],
-        profile: { melee: 5, shoot: 9, horde: 4, elite: 8, tank: 9, speed: 4, tricks: 5, imp: 0, chaos: 0, xenos: 10 }
+        profile: { melee: 5, shoot: 9, horde: 4, elite: 8, tank: 9, speed: 4, tricks: 5, stealth: 2, fire: 9, zeal: 5, tech: 10, imp: 0, chaos: 0, xenos: 10 },
+        subTitle: "⛏️ 추천 보탄 대연맹 (League)",
+        subfactions: [
+          { id: "vot_thurian", name: "그레이터 서리안 연맹", en: "Greater Thurian League", tier: "공식 대표 연맹", tierClass: "badge-first", color: "#2e7a6d", quote: "행운은 준비된 자의 편이다.", short: "청록·흰색 + 완벽한 밸런스와 원한 토큰 극대화", desc: "가장 거대하고 균형 잡힌 대표 연맹으로, 정교한 원한 토큰 운용과 탄탄한 중거리 화력을 자랑합니다.", tags: ["#대표연맹", "#원한토큰", "#실용밸런스"], profile: { melee: 5, shoot: 9, horde: 4, elite: 8, tank: 9, speed: 5, tricks: 6, stealth: 2, fire: 8, zeal: 5, tech: 10 } },
+          { id: "vot_ymyr", name: "이미르 대기업 (Ymyr)", en: "Ymyr Conglomerate", tier: "공식 연맹", tierClass: "badge-lore", color: "#b82e2e", quote: "최고의 장비와 최강의 빔 무기로 승부한다.", short: "붉은 중장갑 + 최장 사거리 빔 화력·에너지 쉴드", desc: "막대한 자원으로 초고급 빔 무기와 강력한 방어막을 둘러, 원거리 화력과 맷집을 극한으로 끌어올린 연맹입니다.", tags: ["#빔화력", "#초고급장비", "#에너지쉴드"], profile: { melee: 4, shoot: 10, horde: 3, elite: 9, tank: 10, speed: 4, tricks: 4, stealth: 1, fire: 10, zeal: 4, tech: 10 } },
+          { id: "vot_kronus", name: "크로누스 헤게모니", en: "Kronus Hegemony", tier: "공식 연맹", tierClass: "badge-lore", color: "#d49b1a", quote: "망치와 도끼로 적의 뼈를 부숴라!", short: "노랑·검정 + 버저크·하스가드 근접 돌파", desc: "가장 호전적인 연맹으로, 거대한 해머와 플라즈마 도끼를 휘두르며 적진을 박살 내는 근접형 우주 드워프입니다.", tags: ["#근접드워프", "#해머돌격", "#호전적연맹"], profile: { melee: 9, shoot: 7, horde: 4, elite: 8, tank: 8, speed: 6, tricks: 4, stealth: 2, fire: 7, zeal: 7, tech: 8 } }
+        ]
       },
       {
         id: "gsc", name: "진스틸러 컬트", en: "Genestealer Cults", side: "xenos", sideKr: "외계인", emoji: "🕵️",
@@ -663,53 +1307,115 @@
         short: "매복·기습·부활! 심리전 최강의 게릴라 팩션",
         desc: "전장 곳곳에 매복 마커를 깔고, 쓰러진 부대가 지하에서 다시 기어 올라오며 상대를 혼란에 빠뜨리는 최고 난이도 트릭스터 팩션입니다. 치밀한 심리전과 기습 콤보로 판을 뒤집는 짜릿함을 원한다면 최고의 선택!",
         tags: ["#매복기습", "#심리전최강", "#무한부활", "#게릴라전술"],
-        profile: { melee: 7, shoot: 6, horde: 9, elite: 2, tank: 2, speed: 8, tricks: 10, imp: 0, chaos: 0, xenos: 10 }
+        profile: { melee: 7, shoot: 6, horde: 9, elite: 2, tank: 2, speed: 8, tricks: 10, stealth: 10, fire: 6, zeal: 8, tech: 5, imp: 0, chaos: 0, xenos: 10 },
+        subTitle: "🕵️ 추천 진스틸러 컬트 교단 (Cult)",
+        subfactions: [
+          { id: "gsc_fourarmed", name: "포 암드 엠퍼러", en: "Cult of the Four-Armed Emperor", tier: "공식 대표 교단", tierClass: "badge-first", color: "#4b3869", quote: "네 팔의 황제께서 강림하신다!", short: "지하 매복·기습 콤보의 정석 교단", desc: "행성 지하 깊숙이 침투해 있다가 결정적 순간에 전방위 매복과 기습으로 판을 뒤집는 정통 트릭스터 교단입니다.", tags: ["#지하매복", "#정석심리전", "#전방위기습"], profile: { melee: 7, shoot: 7, horde: 9, elite: 3, tank: 2, speed: 8, tricks: 10, stealth: 10, fire: 6, zeal: 9, tech: 5 } },
+          { id: "gsc_helix", name: "트위스티드 헬릭스", en: "The Twisted Helix", tier: "공식 교단", tierClass: "badge-lore", color: "#3d7a5c", quote: "변이된 육체가 압도적인 힘을 낳는다.", short: "어보런트 괴력 돌연변이 + 근접 폭딜", desc: "생체 실험으로 탄생한 거대 근육질 돌연변이(어보런트)들이 망치를 휘두르며 적진을 부수는 근접·괴력 특화 교단입니다.", tags: ["#돌연변이괴력", "#어보런트", "#근접폭딜"], profile: { melee: 10, shoot: 4, horde: 7, elite: 6, tank: 6, speed: 7, tricks: 8, stealth: 7, fire: 4, zeal: 7, tech: 6 } },
+          { id: "gsc_claw", name: "러스트드 클로", en: "The Rusted Claw", tier: "공식 교단", tierClass: "badge-lore", color: "#b85c2b", quote: "황무지의 폭주 바이크와 폭탄으로 휩쓸어라!", short: "자칼 바이크·버기 고속 폭파 게릴라", desc: "황무지 유목민 감성의 바이크와 채굴 트럭을 몰고 폭약을 던지며 치고 빠지는 고속 게릴라 교단입니다.", tags: ["#황무지바이크", "#폭파게릴라", "#고속기동"], profile: { melee: 6, shoot: 8, horde: 8, elite: 3, tank: 3, speed: 10, tricks: 9, stealth: 9, fire: 9, zeal: 6, tech: 5 } }
+        ]
       }
     ];
 
-    const QUESTIONS = [
+    // -------------------------------------------------------------------------
+    // Marine Mode Pool: 18 Space Marine Chapters + 6 CSM Legions + 4 Chaos God Legions = 28 Chapters/Legions!
+    // -------------------------------------------------------------------------
+    const MARINE_POOL = [
+      ...SM_CHAPTERS.map(c => ({ ...c, parentName: "스페이스 마린", side: "imperium", sideKr: "인류 제국 · 스페이스 마린" })),
+      ...CSM_LEGIONS.map(c => ({ ...c, parentName: "카오스 스페이스 마린", side: "chaos", sideKr: "카오스 · 카오스 스페이스 마린" })),
+      {
+        id: "world_eaters", name: "월드 이터", en: "World Eaters", parentName: "4대 신 전속 카오스 군단", side: "chaos", sideKr: "카오스 · 코른 전속 군단",
+        tier: "공식 코덱스 군단", tierClass: "badge-supp", color: "#a6171c", emoji: "🪓",
+        quote: "피의 신에게 피를! 해골 옥좌에 해골을!",
+        short: "100% 광폭 돌격 + 체인액스 최강 근접 학살",
+        desc: "사격 따위는 집어치우고 초고속으로 적진에 돌격해 체인액스로 갈아버리는 순수 근접 광전사 군단입니다. 시원하고 화끈한 난전의 끝판왕!",
+        tags: ["#공식코덱스", "#코른광전사", "#극강근접", "#피와해골"],
+        profile: { melee: 10, shoot: 1, horde: 4, elite: 8, tank: 7, speed: 9, tricks: 3, stealth: 1, fire: 4, zeal: 10, tech: 2, imp: 0, chaos: 10, xenos: 0 }
+      },
+      {
+        id: "death_guard", name: "데스 가드", en: "Death Guard", parentName: "4대 신 전속 카오스 군단", side: "chaos", sideKr: "카오스 · 너글 전속 군단",
+        tier: "공식 코덱스 군단", tierClass: "badge-supp", color: "#5e7044", emoji: "☣️",
+        quote: "부패는 피할 수 없으며, 우리는 결코 쓰러지지 않는다.",
+        short: "극강의 불사 맷집 + 역병 오라 디버프 장기전",
+        desc: "느리지만 절대 쓰러지지 않는 불굴의 탱커 군단! 주변 적을 약화시키는 역병 오라와 묵직한 화력으로 서서히 숨통을 조여갑니다.",
+        tags: ["#공식코덱스", "#너글탱커", "#디버프오라", "#불굴내구"],
+        profile: { melee: 7, shoot: 6, horde: 5, elite: 7, tank: 10, speed: 2, tricks: 6, stealth: 2, fire: 8, zeal: 7, tech: 5, imp: 0, chaos: 10, xenos: 0 }
+      },
+      {
+        id: "thousand_sons", name: "사우전드 선즈", en: "Thousand Sons", parentName: "4대 신 전속 카오스 군단", side: "chaos", sideKr: "카오스 · 젠취 전속 군단",
+        tier: "공식 코덱스 군단", tierClass: "badge-supp", color: "#1d6ba3", emoji: "🔮",
+        quote: "모든 것은 먼지일 뿐, 지식만이 힘이다.",
+        short: "마법(사이킥) 콤보 + 이집트 신비 두뇌파 군단",
+        desc: "다채로운 사이킥 주문과 카발 포인트 콤보로 전장을 마법으로 지배하는 최강의 두뇌파 마린 군단입니다.",
+        tags: ["#공식코덱스", "#젠취마법", "#사이킥콤보", "#두뇌플레이"],
+        profile: { melee: 4, shoot: 9, horde: 3, elite: 8, tank: 7, speed: 5, tricks: 10, stealth: 5, fire: 8, zeal: 6, tech: 10, imp: 0, chaos: 10, xenos: 0 }
+      },
+      {
+        id: "emperors_children", name: "엠퍼러스 칠드런", en: "Emperor's Children", parentName: "4대 신 전속 카오스 군단", side: "chaos", sideKr: "카오스 · 슬라네쉬 전속 군단",
+        tier: "공식 코덱스 군단", tierClass: "badge-supp", color: "#c23892", emoji: "🎸",
+        quote: "완벽한 쾌락과 파괴의 교향곡을 연주하라!",
+        short: "초고속 결투 검술 + 노이즈 마린 음파 화력",
+        desc: "완벽함을 추구하는 슬라네쉬의 3군단! 번개 같은 속도의 검술과 고막을 찢는 음파 무기로 화려하고 잔혹한 전투를 펼칩니다.",
+        tags: ["#공식코덱스", "#슬라네쉬", "#노이즈마린", "#초고속검술"],
+        profile: { melee: 9, shoot: 7, horde: 3, elite: 8, tank: 4, speed: 10, tricks: 8, stealth: 5, fire: 7, zeal: 8, tech: 5, imp: 0, chaos: 10, xenos: 0 }
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // Mode 1 Questions (All 22 Factions + Subfactions, 12 Questions)
+    // -------------------------------------------------------------------------
+    const QUESTIONS_ALL = [
       {
         title: "전투가 시작됐다! 내가 가장 짜릿함을 느끼는 순간은?",
         options: [
-          { text: "적이 다가오기도 전에 초장거리 화력으로 깔끔하게 지워버릴 때", sub: "완벽한 사격 각과 압도적인 화력 투사", w: { shoot: 3, melee: -2 } },
-          { text: "적진 한가운데로 돌격해 근접 무기로 시원하게 쓸어버릴 때", sub: "몸으로 부딪히는 화끈한 난전과 돌격", w: { melee: 3, shoot: -1 } },
-          { text: "사격으로 견제하다가 결정적 타이밍에 근접으로 마무리할 때", sub: "상황에 맞춘 균형 잡힌 만능 전투", w: { melee: 2, shoot: 2 } },
-          { text: "함정·순간이동·마법 콤보로 상대의 허를 완전히 찔렀을 때", sub: "머리로 이기는 심리전과 특수 규칙", w: { tricks: 3, speed: 1 } }
+          { text: "적이 다가오기도 전에 초장거리 화력으로 깔끔하게 지워버릴 때", sub: "완벽한 사격 각과 압도적인 화력 투사", w: { shoot: 3, melee: -2, fire: 1 } },
+          { text: "적진 한가운데로 돌격해 근접 무기로 시원하게 쓸어버릴 때", sub: "몸으로 부딪히는 화끈한 난전과 돌격", w: { melee: 3, shoot: -1, zeal: 1 } },
+          { text: "사격으로 견제하다가 결정적 타이밍에 근접으로 마무리할 때", sub: "상황에 맞춘 균형 잡힌 만능 전투", w: { melee: 2, shoot: 2, tech: 1 } },
+          { text: "함정·은신·순간이동·마법 콤보로 상대의 허를 완전히 찔렀을 때", sub: "머리로 이기는 심리전과 특수 규칙", w: { tricks: 3, stealth: 2, speed: 1 } }
         ]
       },
       {
         title: "내가 지휘하고 싶은 군대의 규모는?",
         options: [
           { text: "소수의 최정예 영웅·거대 기체로 일당백 플레이", sub: "모델 수는 적지만 한 기 한 기가 압도적", w: { elite: 3, horde: -2, tank: 2 } },
-          { text: "적당히 튼튼한 정예 분대 + 중화기 차량 조합", sub: "균형 잡힌 표준 오케스트라 같은 편성", w: { elite: 2, shoot: 1, tank: 1 } },
+          { text: "적당히 튼튼한 정예 분대 + 중화기·차량 조합", sub: "균형 잡힌 표준 오케스트라 같은 편성", w: { elite: 2, shoot: 1, tank: 1, tech: 1 } },
           { text: "전장을 새까맣게 뒤덮는 압도적인 대군 물량", sub: "쓰러져도 끝없이 밀려드는 인해전술", w: { horde: 3, elite: -2 } },
-          { text: "빠른 소규모 기동대 여러 개로 사방에서 치고 빠지기", sub: "유연하고 날렵한 다면 타격", w: { speed: 3, tricks: 2 } }
+          { text: "빠른 소규모 기동대·특수부대로 사방에서 치고 빠지기", sub: "유연하고 날렵한 다면 타격", w: { speed: 3, tricks: 2, stealth: 2 } }
         ]
       },
       {
         title: "공격을 버티는 '맷집' vs 먼저 치는 '속도', 내 선택은?",
         options: [
-          { text: "느려도 좋다! 절대 안 죽는 철벽 맷집과 재생력", sub: "정면에서 모든 화력을 받아내며 전진", w: { tank: 3, speed: -2 } },
+          { text: "느려도 좋다! 절대 안 죽는 철벽 맷집과 재생력", sub: "정면에서 모든 화력을 받아내며 전진", w: { tank: 3, speed: -2, fire: 1 } },
           { text: "맞기 전에 먼저 끝낸다! 번개 같은 스피드와 기동력", sub: "유리대포라도 압도적인 선공권이 최고", w: { speed: 3, tank: -2 } },
           { text: "적당히 튼튼하면서 기동성도 놓치지 않는 밸런스", sub: "어느 쪽으로도 치우치지 않는 안정감", w: { tank: 2, speed: 1, elite: 1 } },
-          { text: "죽어도 또 나오거나, 아예 상대가 못 때리게 교란하기", sub: "부활·매복·디버프로 판을 꼬아놓기", w: { tricks: 3, horde: 1 } }
+          { text: "그림자에 숨어 기습하거나, 죽어도 다시 살아나 교란하기", sub: "은신·부활·디버프로 판을 꼬아놓기", w: { tricks: 3, stealth: 2, horde: 1 } }
         ]
       },
       {
-        title: "게임에서 가장 끌리는 세계관 / 비주얼 감성은?",
+        title: "가장 끌리는 세계관 / 진영 감성은?",
         options: [
-          { text: "인류 제국의 성스러운 기사단, 전차, 황금 갑주와 고딕 성당", sub: "인류의 수호자 · 질서와 웅장함", w: { imp: 4 } },
+          { text: "인류 제국의 성스러운 기사단, 전차, 황금 갑주와 고딕 성당", sub: "인류의 수호자 · 질서와 웅장함", w: { imp: 4, zeal: 1 } },
           { text: "타락한 어둠의 군단, 악마, 광기와 금지된 마법", sub: "카오스 · 파괴적이고 강렬한 다크 판타지", w: { chaos: 4 } },
           { text: "첨단 SF 메카, 고대 기계, 외계 괴수나 유쾌한 오크", sub: "제노스(외계인) · 독창적이고 개성 넘치는 종족", w: { xenos: 4 } },
-          { text: "진영은 상관없어! 내 플레이 스타일만 맞으면 OK", sub: "성능과 손맛이 최우선", w: { elite: 1, shoot: 1, melee: 1 } }
+          { text: "진영은 상관없어! 내 플레이 스타일과 챕터 감성만 맞으면 OK", sub: "성능과 손맛이 최우선", w: { elite: 1, shoot: 1, melee: 1 } }
+        ]
+      },
+      {
+        title: "전장에서 가장 선호하는 '전투 철학'은?",
+        options: [
+          { text: "화려한 명예 따윈 필요 없다 — 위장·저격·기습·현대전 실용주의!", sub: "합리적 전술, 은신 침투, 적 지휘관 암살", w: { stealth: 4, tech: 2, zeal: -2 } },
+          { text: "화염방사기·포격·중화기로 적의 요새째 녹여버리는 공성 화력!", sub: "화염, 멜타, 대포, 불굴의 방어와 파괴", w: { fire: 4, tank: 2, shoot: 1 } },
+          { text: "신앙·기사도·광기로 두려움 없이 정면 돌격!", sub: "뜨거운 신념, 체인소드, 영웅적 난전", w: { zeal: 4, melee: 2, stealth: -2 } },
+          { text: "하이테크 장비, 기계화 기갑, 혹은 사이킥 마법의 정교한 시너지!", sub: "기술과 지식으로 전장을 설계", w: { tech: 4, tricks: 2, shoot: 1 } }
         ]
       },
       {
         title: "리스크와 운(주사위)에 대한 나의 태도는?",
         options: [
-          { text: "안정적이고 계산 가능한 탄탄한 운영이 최고다", sub: "변수 최소화, 꾸준한 스탯과 내구력", w: { tank: 2, shoot: 2, elite: 1 } },
-          { text: "하이리스크 하이리턴! 대박 터질 때의 도파민이 진리다", sub: "과감한 도박과 폭발적인 한 턴 화력", w: { melee: 2, chaos: 2, tricks: 1 } },
-          { text: "주사위 운마저 특수 규칙·버프로 내가 직접 설계한다", sub: "기적 주사위, 마법, 토큰, 시너지 관리", w: { tricks: 3, shoot: 1 } },
+          { text: "안정적이고 계산 가능한 탄탄한 운영이 최고다", sub: "변수 최소화, 꾸준한 스탯과 내구력", w: { tank: 2, shoot: 2, tech: 2 } },
+          { text: "하이리스크 하이리턴! 대박 터질 때의 도파민이 진리다", sub: "과감한 도박과 폭발적인 한 턴 화력", w: { melee: 2, chaos: 2, zeal: 1 } },
+          { text: "주사위 운마저 특수 규칙·마법·기적으로 내가 직접 설계한다", sub: "기적 주사위, 마법, 토큰, 시너지 관리", w: { tricks: 3, tech: 1, shoot: 1 } },
           { text: "주사위 수십 개를 한꺼번에 굴리는 손맛이 최고지!", sub: "압도적인 공격 횟수와 물량전", w: { horde: 3, melee: 1 } }
         ]
       },
@@ -717,66 +1423,212 @@
         title: "복잡한 규칙과 콤보에 대한 나의 선호도는?",
         options: [
           { text: "직관적이고 단순명쾌한 게 좋다 — 보고 바로 돌격/사격!", sub: "쉬운 진입장벽, 시원시원한 전개", w: { melee: 1, tank: 2, tricks: -2 } },
-          { text: "적당한 특수 능력과 전술 선택지가 있으면 재밌다", sub: "익히기 쉬우면서도 깊이 있는 밸런스", w: { elite: 2, shoot: 1, tricks: 1 } },
-          { text: "마법·버프·매복·순간이동 등 두뇌 싸움이 깊을수록 좋다", sub: "고수향 테크니컬 팩션 환영", w: { tricks: 3, speed: 2 } }
+          { text: "적당한 특수 능력과 전술 선택지가 있으면 재밌다", sub: "익히기 쉬우면서도 깊이 있는 밸런스", w: { elite: 2, shoot: 1, tech: 1 } },
+          { text: "마법·버프·매복·순간이동 등 두뇌 싸움이 깊을수록 좋다", sub: "고수향 테크니컬 팩션 환영", w: { tricks: 3, speed: 2, stealth: 2 } }
         ]
       },
       {
         title: "전장에서 가장 멋있어 보이는 로망 유닛은?",
         options: [
-          { text: "집채만 한 거대 메카 워커 / 첨단 배틀슈트 / 중전차", sub: "강철과 화력의 압도적 존재감", w: { shoot: 3, tank: 2, elite: 1 } },
-          { text: "전설적인 갑주를 입은 초인 기사단 & 거대 악마/괴수", sub: "카리스마 넘치는 최강 몬스터·엘리트", w: { elite: 3, melee: 2, tank: 1 } },
-          { text: "폭주하는 바이크·제트바이크·고속 강습선 편대", sub: "전장을 가르는 미친 스피드", w: { speed: 3, melee: 1 } },
+          { text: "집채만 한 거대 메카 워커 / 첨단 배틀슈트 / 중전차·포병", sub: "강철과 화력의 압도적 존재감", w: { shoot: 3, tank: 2, fire: 2, tech: 1 } },
+          { text: "전설적인 갑주를 입은 초인 기사단 & 거대 악마/괴수", sub: "카리스마 넘치는 최강 몬스터·엘리트", w: { elite: 3, melee: 2, tank: 1, zeal: 1 } },
+          { text: "폭주하는 바이크·제트바이크·점프팩 강습 편대", sub: "전장을 가르는 미친 스피드", w: { speed: 3, melee: 1, stealth: 1 } },
           { text: "수십 명의 보병과 괴물들이 한꺼번에 밀려오는 대군", sub: "압도적인 숫자의 미학", w: { horde: 3, shoot: 1 } }
         ]
       },
       {
-        title: "상대가 내 진영을 상대로 가장 괴로워했으면 하는 포인트는?",
+        title: "상대가 내 군대를 보며 가장 괴로워했으면 하는 포인트는?",
         options: [
           { text: "“아니 쟤네는 때려도 때려도 왜 안 죽어?!”", sub: "끝없는 맷집·방어력·재생", w: { tank: 3, horde: 1 } },
-          { text: "“아니 아직 턴 시작도 안 했는데 벌써 다 녹았네?!”", sub: "압도적 선공 화력 또는 폭발적 돌격", w: { shoot: 2, melee: 2, speed: 1 } },
-          { text: "“아니 방금 여기 없었는데 대체 어디서 튀어나온 거야?!”", sub: "순간이동·매복·딥스트라이크 기습", w: { tricks: 3, speed: 2 } },
+          { text: "“아니 아직 턴 시작도 안 했는데 벌써 다 녹았네?!”", sub: "압도적 선공 화력 또는 폭발적 돌격", w: { shoot: 2, melee: 2, fire: 2 } },
+          { text: "“아니 방금 여기 없었는데 대체 어디서 튀어나온 거야?!”", sub: "순간이동·은신·매복·딥스트라이크 기습", w: { tricks: 3, speed: 2, stealth: 3 } },
           { text: "“아니 치워도 치워도 끝없이 밀려오네?!”", sub: "끝없는 물량과 거점 장악", w: { horde: 3, tank: 1 } }
         ]
       },
       {
         title: "팀 게임(롤/오버워치/RPG 등)에서 내가 자주 맡는 포지션은?",
         options: [
-          { text: "원거리 딜러 / 스나이퍼 (뒤에서 안전하게 폭딜)", sub: "정밀한 포지셔닝과 화력 집중", w: { shoot: 3, speed: 1, melee: -1 } },
-          { text: "브루저 / 광전사 (선봉에서 적진 붕괴)", sub: "앞장서서 싸움을 여는 돌격대장", w: { melee: 3, tank: 2 } },
-          { text: "메인 탱커 (버티면서 아군과 거점 사수)", sub: "든든한 전선 유지", w: { tank: 3, elite: 1 } },
-          { text: "암살자 / 마법사 / 서포터 (변수 창출 & 콤보)", sub: "화려한 스킬과 판 설계", w: { tricks: 3, speed: 2 } }
+          { text: "원거리 딜러 / 스나이퍼 (뒤에서 안전하게 폭딜)", sub: "정밀한 포지셔닝과 화력 집중", w: { shoot: 3, stealth: 1, melee: -1 } },
+          { text: "브루저 / 광전사 (선봉에서 적진 붕괴)", sub: "앞장서서 싸움을 여는 돌격대장", w: { melee: 3, tank: 2, zeal: 1 } },
+          { text: "메인 탱커 (버티면서 아군과 거점 사수)", sub: "든든한 전선 유지", w: { tank: 3, elite: 1, fire: 1 } },
+          { text: "암살자 / 마법사 / 서포터 (변수 창출 & 콤보)", sub: "화려한 스킬과 판 설계", w: { tricks: 3, speed: 2, stealth: 2 } }
+        ]
+      },
+      {
+        title: "내 부대의 도색·분위기를 고른다면 어떤 감성에 끌리나?",
+        options: [
+          { text: "국방색·어두운 위장·스텔스·공포스러운 밤의 전사", sub: "현대전 밀리터리, 어둠의 암살자, 테러 전술", w: { stealth: 3, tricks: 1, zeal: -1 } },
+          { text: "불타는 화염·용광로·위험선(노랑/검정)·기계와 강철", sub: "대장장이, 공성전, 중화기, 사이버네틱", w: { fire: 3, tech: 2, tank: 1 } },
+          { text: "성스러운 황금·십자가·순교와 피·광기 어린 기사단", sub: "고딕 성전, 영웅적 비극, 광신적 신념", w: { zeal: 3, melee: 1, elite: 1 } },
+          { text: "화려한 SF 원색·신비로운 마법·개성 넘치는 외계 색감", sub: "첨단 메카, 이집트 신비, 유쾌한 개성", w: { tech: 2, speed: 1, xenos: 1 } }
         ]
       },
       {
         title: "마지막 질문! 내가 워해머 40K에서 가장 바라는 한 단어는?",
         options: [
-          { text: "명예와 영광 (Honor & Glory)", sub: "당당한 기사도와 정통 강자의 위엄", w: { imp: 3, elite: 2, tank: 1 } },
+          { text: "명예와 수호 (Honor & Duty)", sub: "당당한 기사도와 인류를 지키는 위엄", w: { imp: 3, elite: 2, tank: 1, zeal: 1 } },
           { text: "광기와 파괴 (Blood & Chaos)", sub: "억눌리지 않는 힘과 압도적인 폭력", w: { chaos: 3, melee: 2 } },
-          { text: "기술과 진화 (Tech & Evolution)", sub: "최첨단 화력, 불사, 혹은 생체 진화", w: { xenos: 3, shoot: 2 } },
+          { text: "기술과 진화 (Tech & Evolution)", sub: "최첨단 화력, 불사, 혹은 생체 진화", w: { xenos: 3, shoot: 2, tech: 2 } },
           { text: "기발함과 유쾌함 (Tricks & Fun)", sub: "예측 불가한 전술과 웃음이 터지는 난전", w: { xenos: 2, tricks: 2, horde: 2 } }
         ]
       }
     ];
 
+    // -------------------------------------------------------------------------
+    // Mode 2 Questions (Marine & Chaos 28 Chapters/Legions Dedicated, 10 Questions)
+    // -------------------------------------------------------------------------
+    const QUESTIONS_MARINE = [
+      {
+        title: "먼저, 황제의 충성파 스페이스 마린 vs 타락한 카오스 군단!",
+        options: [
+          { text: "황제를 위하여! 인류를 지키는 충성파 스페이스 마린", sub: "서플리먼트 5대 챕터 + 샐러맨더·랩터·카르카로돈 등 18챕터", w: { imp: 6, chaos: -3 } },
+          { text: "은하계여 불타라! 자유와 힘의 카오스 스페이스 마린", sub: "블랙 리전·나이트 로드·아이언 워리어·알파 리전·4대신 등 10군단", w: { chaos: 6, imp: -3 } },
+          { text: "충성파든 카오스든 상관없어! 내 성향에 딱 맞는 챕터·군단으로!", sub: "진영 구분 없이 순수 성향으로 28종 중 매칭", w: { imp: 2, chaos: 2 } }
+        ]
+      },
+      {
+        title: "전장에서 내가 가장 좋아하는 마린의 전투 방식은?",
+        options: [
+          { text: "체인소드·체인액스·점프팩! 적진으로 뛰어들어 근접 학살", sub: "시원한 돌격과 압도적 근접 파괴력", w: { melee: 4, shoot: -2, speed: 1 } },
+          { text: "볼터·플라즈마·중화기·포병으로 적을 갈아버리는 화력전", sub: "묵직한 사격선과 공성 파괴력", w: { shoot: 4, melee: -1, fire: 2 } },
+          { text: "어둠 속 위장·저격·기습·교란으로 지휘부만 쏙 빼먹기", sub: "정면 대결 대신 치밀한 암살·첩보", w: { stealth: 4, tricks: 3, speed: 1 } },
+          { text: "사격·근접·기갑 어느 쪽으로도 유연하게 대응하는 올라운더", sub: "전술 교리에 맞춘 완벽한 제병협동", w: { melee: 2, shoot: 2, tech: 2, elite: 1 } }
+        ]
+      },
+      {
+        title: "어떤 '특화 테마'에 가장 심장이 뛰나?",
+        options: [
+          { text: "🔥 화염방사기·멜타·대장장이·공성전·중장갑 요새", sub: "샐러맨더, 임페리얼 피스트, 아이언 워리어 감성", w: { fire: 4, tank: 3, speed: -2 } },
+          { text: "🎯 현대전 위장 도색·저격·정찰·실용주의 특수부대", sub: "랩터, 레이븐 가드, 알파 리전, 데스워치 감성", w: { stealth: 4, tech: 3, zeal: -3 } },
+          { text: "⚡ 바이크·점프팩·초고속 기습·치고 빠지는 번개전", sub: "화이트 스카, 블러드 엔젤, 나이트 로드, 레드 커세어 감성", w: { speed: 4, melee: 2, tank: -1 } },
+          { text: "✝️ 광신적 십자군·악마 빙의·피의 광기·영원한 성전", sub: "블랙 템플러, 워드 베어러, 월드 이터, 플레시 티어러 감성", w: { zeal: 4, melee: 3, horde: 2 } }
+        ]
+      },
+      {
+        title: "마린의 '몸과 정신'에 대한 나의 로망은?",
+        options: [
+          { text: "육신은 나약하다! 기계 팔·드레드노트·데몬 엔진 기갑 군단", sub: "강철과 기계의 냉철한 힘", w: { tech: 4, tank: 3, shoot: 2, zeal: -2 } },
+          { text: "금지된 마법·사이킥·미래 예지·유물 수집하는 지략가", sub: "사우전드 선즈, 블러드 레이븐, 워드 베어러 감성", w: { tricks: 4, tech: 3, shoot: 1 } },
+          { text: "거친 야성·바이킹·상어·광전사 같은 원초적 폭력미", sub: "스페이스 울프, 카르카로돈, 월드 이터, 플레시 티어러 감성", w: { melee: 3, zeal: 2, tech: -2 } },
+          { text: "시민을 지키는 따뜻한 인간미와 고귀한 기사도", sub: "샐러맨더, 라멘터, 울트라마린, 블러드 엔젤 감성", w: { imp: 2, tank: 2, zeal: 2, elite: 1 } }
+        ]
+      },
+      {
+        title: "맷집(방어력) vs 기동력(스피드) 중 더 포기할 수 없는 쪽은?",
+        options: [
+          { text: "터미네이터·역병 갑주·철벽 방패! 절대 안 쓰러지는 맷집", sub: "느려도 묵직하게 전장을 짓누른다", w: { tank: 4, elite: 2, speed: -2 } },
+          { text: "맞기 전에 끝낸다! 초고속 바이크·점프팩·결투가 스피드", sub: "화려하고 빠른 기동전", w: { speed: 4, tank: -2, melee: 1 } },
+          { text: "적의 눈을 속이는 은신·위장·공포 심리전", sub: "위치 자체를 들키지 않는다", w: { stealth: 4, tricks: 3 } },
+          { text: "둘 다 적당히 균형 잡힌 안정적인 스펙", sub: "약점 없는 만능 밸런스", w: { tank: 2, speed: 1, elite: 2 } }
+        ]
+      },
+      {
+        title: "규율(코덱스)과 전술 스타일에 대한 나의 성향은?",
+        options: [
+          { text: "완벽한 계획과 전술 교과서대로 빈틈없이 지휘한다", sub: "울트라마린, 임페리얼 피스트, 크림슨 피스트, 다크 엔젤", w: { tech: 3, shoot: 2, elite: 2 } },
+          { text: "교과서 따윈 찢어버려! 실전에서 이기는 게 장땡인 실용주의", sub: "랩터, 아이언 워리어, 알파 리전, 데스워치", w: { tech: 3, stealth: 2, tricks: 2, zeal: -2 } },
+          { text: "규율? 피가 끓는데 그냥 돌격해서 다 때려 부수자!", sub: "스페이스 울프, 블랙 템플러, 월드 이터, 레드 커세어", w: { melee: 3, zeal: 2, speed: 2, tech: -2 } },
+          { text: "비밀과 음모, 공포와 기만으로 상대를 정신적으로 붕괴시킨다", sub: "나이트 로드, 알파 리전, 다크 엔젤, 카르카로돈", w: { tricks: 4, stealth: 3 } }
+        ]
+      },
+      {
+        title: "공식 서플리먼트(전용 모델 많음) vs 숨은 보석 같은 공식 설정 챕터?",
+        options: [
+          { text: "전용 영웅·유닛이 빵빵한 대표 서플리먼트 / 코덱스 군단이 좋아!", sub: "다크 엔젤, 블러드 엔젤, 스페이스 울프, 블랙 템플러, 4대신 등", w: { elite: 2, zeal: 1 } },
+          { text: "서플리먼트는 없어도 설정이 기가 막힌 개성파 챕터·워밴드가 좋아!", sub: "샐러맨더, 랩터, 카르카로돈, 라멘터, 알파 리전, 나이트 로드 등", w: { stealth: 1, fire: 1, tricks: 1 } },
+          { text: "둘 다 상관없어! 내 성격과 제일 잘 맞는 곳이 최고야", sub: "완전 공정 매칭", w: {} }
+        ]
+      },
+      {
+        title: "전투에서 내가 가장 선호하는 사거리와 무기는?",
+        options: [
+          { text: "장거리 저격총·볼터·포병·레이저 캐논", sub: "안전한 거리에서 정밀·중화기 타격", w: { shoot: 4, fire: 2, melee: -2 } },
+          { text: "중근거리 화염방사기·멜타·플라즈마·음파 무기", sub: "코앞에서 녹여버리는 폭발적 화력", w: { fire: 4, shoot: 2, tank: 1 } },
+          { text: "체인소드·파워 소드·라이트닝 클로·체인액스", sub: "직접 베고 찢는 근접전의 손맛", w: { melee: 4, speed: 1 } },
+          { text: "사이킥 마법·특수 탄약·부비트랩·기습 무기", sub: "변칙적이고 똑똑한 무기 운용", w: { tricks: 4, tech: 2 } }
+        ]
+      },
+      {
+        title: "내 챕터/군단의 분위기가 어땠으면 좋겠나?",
+        options: [
+          { text: "어둡고 서늘한 공포·은밀함·비밀주의", sub: "나이트 로드, 카르카로돈, 레이븐 가드, 다크 엔젤, 알파 리전", w: { stealth: 3, tricks: 2 } },
+          { text: "뜨겁고 웅장한 영웅 서사·희생·불굴의 의지", sub: "샐러맨더, 블러드 엔젤, 라멘터, 크림슨 피스트, 블랙 템플러", w: { zeal: 3, tank: 2, imp: 1 } },
+          { text: "차갑고 기계적인 효율·강철·냉혹한 실용주의", sub: "아이언 핸즈, 아이언 워리어, 랩터, 울트라마린", w: { tech: 4, shoot: 1, zeal: -2 } },
+          { text: "화려하고 광기 어린 축제·폭주·극한의 감각", sub: "엠퍼러스 칠드런, 월드 이터, 스페이스 울프, 레드 커세어", w: { speed: 3, melee: 2, zeal: 1 } }
+        ]
+      },
+      {
+        title: "마지막 질문! 적에게 남기고 싶은 단 하나의 인상은?",
+        options: [
+          { text: "“저놈들은 대체 정체가 뭐야? 보이지도 않는데 지휘부가 날아갔어!”", sub: "은신·저격·첩보·암살의 공포", w: { stealth: 4, tricks: 2 } },
+          { text: "“포탄을 퍼부어도 안 죽고 불길 속을 걸어 나오네?!”", sub: "불굴의 맷집·화염·공성·역병", w: { tank: 4, fire: 3 } },
+          { text: "“눈 깜짝할 사이에 코앞까지 날아와서 다 썰어버렸어!”", sub: "초고속 돌격·근접 학살", w: { melee: 4, speed: 3 } },
+          { text: "“전술, 화력, 마법까지 빈틈이 하나도 없네...”", sub: "완벽한 올라운더·사이킥·하이테크", w: { tech: 3, shoot: 2, elite: 2 } }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // App State
+    // =========================================================================
+    let quizMode = "all"; // 'all' | 'marine'
     let currentIdx = 0;
     let answers = [];
-    let latestTop3 = [];
+    let currentUserVec = null;
 
-    function initCodex() {
-      const box = document.getElementById("start-codex");
-      box.innerHTML = FACTIONS.map(f => `
-        <div class="codex-item" onclick="showDirectFaction('${f.id}')">
-          <div class="cn">${f.emoji} ${f.name}</div>
-          <div class="ce">${f.sideKr} · ${f.en}</div>
-        </div>
-      `).join("");
-    }
+    // Result state for sharing / switching subfactions
+    let activeResult = {
+      mode: "all",
+      main: null,        // Faction (in 'all') or Chapter/Legion (in 'marine')
+      sub: null,         // Selected subfaction/chapter (in 'all')
+      subAlts: [],       // Other top subfactions (in 'all')
+      runners: []        // 2nd & 3rd main recommendations
+    };
 
+    // =========================================================================
+    // Codex Preview
+    // =========================================================================
     function toggleCodex(id) {
-      document.getElementById(id).classList.toggle("hidden");
+      const el = document.getElementById(id);
+      el.classList.toggle("hidden");
+      if (!el.classList.contains("hidden")) {
+        renderCodexTab("factions", document.querySelector(".codex-tab"));
+      }
     }
 
+    function renderCodexTab(tab, btnEl) {
+      document.querySelectorAll(".codex-tab").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const box = document.getElementById("start-codex");
+
+      if (tab === "factions") {
+        box.innerHTML = FACTIONS.map(f => `
+          <div class="codex-item" onclick="showDirectFaction('${f.id}')">
+            <div class="cn">${f.emoji} ${f.name}</div>
+            <div class="ce">${f.sideKr} · 세부 ${f.subfactions.length}종</div>
+          </div>
+        `).join("");
+      } else if (tab === "sm") {
+        box.innerHTML = SM_CHAPTERS.map(c => `
+          <div class="codex-item" onclick="showDirectChapter('${c.id}')">
+            <div class="cn"><span class="dot-sm" style="background:${c.color}"></span>${c.name}</div>
+            <div class="ce">${c.tier} · ${c.en}</div>
+          </div>
+        `).join("");
+      } else if (tab === "chaos") {
+        const chaosList = MARINE_POOL.filter(c => c.side === "chaos");
+        box.innerHTML = chaosList.map(c => `
+          <div class="codex-item" onclick="showDirectChapter('${c.id}')">
+            <div class="cn"><span class="dot-sm" style="background:${c.color}"></span>${c.name}</div>
+            <div class="ce">${c.tier} · ${c.en}</div>
+          </div>
+        `).join("");
+      }
+    }
+
+    // =========================================================================
+    // Navigation & Quiz Flow
+    // =========================================================================
     function showScreen(id) {
       ["screen-start", "screen-quiz", "screen-result"].forEach(s => {
         document.getElementById(s).classList.toggle("hidden", s !== id);
@@ -784,21 +1636,45 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    let isSharedView = false;
+
     function goHome() {
+      isSharedView = false;
+      if (window.location.protocol.startsWith("http") && window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+      document.title = "워해머 40K 나만의 팩션 & 챕터 찾기 테스트";
       showScreen("screen-start");
     }
 
-    function startQuiz() {
+    function startQuiz(mode) {
+      isSharedView = false;
+      quizMode = mode || "all";
       currentIdx = 0;
       answers = [];
       showScreen("screen-quiz");
       renderQuestion();
     }
 
+    function restartCurrentMode() {
+      startQuiz(quizMode);
+    }
+
+    function getActiveQuestions() {
+      return quizMode === "marine" ? QUESTIONS_MARINE : QUESTIONS_ALL;
+    }
+
     function renderQuestion() {
-      const q = QUESTIONS[currentIdx];
-      const total = QUESTIONS.length;
+      const qs = getActiveQuestions();
+      const q = qs[currentIdx];
+      const total = qs.length;
       const pct = Math.round(((currentIdx + 1) / total) * 100);
+
+      document.getElementById("q-mode-banner").textContent =
+        quizMode === "marine"
+          ? "🛡️ 스페이스 마린 & 카오스 28개 챕터·군단 집중 매칭"
+          : "⚔️ 전체 22개 팩션 + 세부 챕터/군단 통합 매칭";
+
       document.getElementById("q-counter").textContent = `Q${currentIdx + 1} / ${total}`;
       document.getElementById("q-percent").textContent = `${pct}%`;
       document.getElementById("q-fill").style.width = `${pct}%`;
@@ -815,8 +1691,9 @@
     }
 
     function selectOption(optIdx) {
+      const qs = getActiveQuestions();
       answers[currentIdx] = optIdx;
-      if (currentIdx < QUESTIONS.length - 1) {
+      if (currentIdx < qs.length - 1) {
         currentIdx++;
         renderQuestion();
       } else {
@@ -831,117 +1708,328 @@
       }
     }
 
+    // =========================================================================
+    // Scoring & Matching Engine
+    // =========================================================================
+    function cosineScore(user, profile, keys, alignWeight) {
+      // Mean-centered similarity + inverse distance so specialized chapters/factions
+      // (e.g. Salamanders, Raptors, World Eaters, Orks, Black Templars) aren't overshadowed by all-rounders.
+      let dot = 0, magU = 0, magF = 0, distSq = 0, weightSum = 0;
+      keys.forEach(k => {
+        let w = 1.0;
+        if (k === "imp" || k === "chaos" || k === "xenos") w = alignWeight;
+        else if (k === "stealth" || k === "fire" || k === "zeal" || k === "tech") w = 1.2;
+        if (w <= 0) return;
+
+        const isAlign = (k === "imp" || k === "chaos" || k === "xenos");
+        const center = isAlign ? 3.3 : 5.0;
+        const u = ((user[k] || 0) - center) * w;
+        const v = ((profile[k] || 0) - center) * w;
+        dot += u * v;
+        magU += u * u;
+        magF += v * v;
+
+        const diff = ((user[k] || 0) - (profile[k] || 0)) * w;
+        distSq += diff * diff;
+        weightSum += w * w;
+      });
+      const cos = dot / (Math.sqrt(magU) * Math.sqrt(magF) || 1);
+      const rmse = Math.sqrt(distSq / (weightSum || 1));
+      const prox = 1 - (rmse / 10);
+      return cos * 0.68 + prox * 0.32;
+    }
+
     function calculateAndShowResult() {
-      const user = { melee: 5, shoot: 5, horde: 5, elite: 5, tank: 5, speed: 5, tricks: 5, imp: 3, chaos: 3, xenos: 3 };
+      const qs = getActiveQuestions();
+      const user = {
+        melee: 5, shoot: 5, horde: 4, elite: 5, tank: 5, speed: 5, tricks: 5,
+        stealth: 4, fire: 4, zeal: 5, tech: 5,
+        imp: 3, chaos: 3, xenos: 3
+      };
+
       answers.forEach((optIdx, qIdx) => {
-        const w = QUESTIONS[qIdx].options[optIdx].w;
+        const w = qs[qIdx].options[optIdx].w;
         Object.keys(w).forEach(k => {
           user[k] = (user[k] || 0) + w[k];
         });
       });
 
-      // Clamp user vector to 0..10
-      const keys = ["melee", "shoot", "horde", "elite", "tank", "speed", "tricks", "imp", "chaos", "xenos"];
-      keys.forEach(k => { user[k] = Math.max(0, Math.min(10, user[k])); });
+      AXES_ALL.forEach(k => {
+        user[k] = Math.max(0, Math.min(10, user[k]));
+      });
+      currentUserVec = user;
 
-      // Cosine-like weighted similarity so every faction can win cleanly
-      const scored = FACTIONS.map(f => {
-        let dot = 0, magU = 0, magF = 0;
-        keys.forEach(k => {
-          const weight = (k === "imp" || k === "chaos" || k === "xenos") ? 0.65 : 1.0;
-          const u = user[k] * weight;
-          const v = f.profile[k] * weight;
-          dot += u * v;
-          magU += u * u;
-          magF += v * v;
-        });
-        const sim = dot / (Math.sqrt(magU) * Math.sqrt(magF) || 1);
-        return { faction: f, score: sim };
-      }).sort((a, b) => b.score - a.score);
+      if (quizMode === "marine") {
+        // Match directly against 28 Marine & Chaos Chapters/Legions
+        const marineKeys = ["melee", "shoot", "horde", "elite", "tank", "speed", "tricks", "stealth", "fire", "zeal", "tech", "imp", "chaos"];
+        const scored = MARINE_POOL.map(ch => ({
+          item: ch,
+          score: cosineScore(user, ch.profile, marineKeys, 0.9)
+        })).sort((a, b) => b.score - a.score);
 
-      latestTop3 = scored.slice(0, 3).map(s => s.faction);
-      renderResult(latestTop3[0], latestTop3.slice(1));
+        activeResult = {
+          mode: "marine",
+          main: scored[0].item,
+          sub: null,
+          subAlts: [],
+          runners: [scored[1].item, scored[2].item]
+        };
+      } else {
+        // Mode 'all': 1) Find best Main Faction, 2) Find best Subfaction/Chapter inside it
+        const scoredFactions = FACTIONS.map(f => ({
+          item: f,
+          score: cosineScore(user, f.profile, AXES_ALL, 0.72)
+        })).sort((a, b) => b.score - a.score);
+
+        const topFaction = scoredFactions[0].item;
+        const scoredSubs = topFaction.subfactions.map(sub => ({
+          item: sub,
+          score: cosineScore(user, sub.profile, AXES_SUB, 0)
+        })).sort((a, b) => b.score - a.score);
+
+        activeResult = {
+          mode: "all",
+          main: topFaction,
+          sub: scoredSubs[0].item,
+          subAlts: scoredSubs.slice(1, 3).map(s => s.item),
+          runners: [scoredFactions[1].item, scoredFactions[2].item]
+        };
+      }
+
+      renderResult();
       showScreen("screen-result");
     }
 
-    function showDirectFaction(fid) {
+    function showDirectFaction(fid, subId) {
       const target = FACTIONS.find(f => f.id === fid);
       if (!target) return;
       const others = FACTIONS.filter(f => f.id !== fid && f.side === target.side).slice(0, 2);
-      latestTop3 = [target, ...others];
-      renderResult(target, others);
+
+      let subs = [...target.subfactions];
+      let chosenSub = subs[0];
+      if (subId) {
+        const found = subs.find(s => s.id === subId);
+        if (found) chosenSub = found;
+      } else if (currentUserVec) {
+        subs.sort((a, b) => cosineScore(currentUserVec, b.profile, AXES_SUB, 0) - cosineScore(currentUserVec, a.profile, AXES_SUB, 0));
+        chosenSub = subs[0];
+      }
+      const subAlts = subs.filter(s => s.id !== chosenSub.id).slice(0, 2);
+
+      activeResult = {
+        mode: "all",
+        main: target,
+        sub: chosenSub,
+        subAlts,
+        runners: others
+      };
+      renderResult();
       showScreen("screen-result");
     }
 
-    function renderResult(f, runners) {
-      const badge = document.getElementById("r-badge");
-      badge.textContent = f.sideKr;
-      badge.className = `result-badge faction-${f.side}`;
+    function showDirectChapter(cid) {
+      const target = MARINE_POOL.find(c => c.id === cid);
+      if (!target) return;
+      const others = MARINE_POOL.filter(c => c.id !== cid && c.side === target.side).slice(0, 2);
+      activeResult = {
+        mode: "marine",
+        main: target,
+        sub: null,
+        subAlts: [],
+        runners: others
+      };
+      renderResult();
+      showScreen("screen-result");
+    }
 
-      document.getElementById("r-emoji").textContent = f.emoji;
-      document.getElementById("r-name").textContent = f.name;
-      document.getElementById("r-en").textContent = f.en;
-      document.getElementById("r-quote").textContent = `“${f.quote}”`;
-      document.getElementById("r-desc").textContent = f.desc;
+    function switchSubfaction(subId) {
+      if (activeResult.mode !== "all" || !activeResult.main) return;
+      const allSubs = activeResult.main.subfactions;
+      const next = allSubs.find(s => s.id === subId);
+      if (!next) return;
+      activeResult.sub = next;
+      activeResult.subAlts = allSubs.filter(s => s.id !== subId).slice(0, 2);
+      renderResult();
+    }
 
-      document.getElementById("r-tags").innerHTML = f.tags.map(t => `<span class="tag">${t}</span>`).join("");
+    function getResultShareUrl(includeSharedFlag) {
+      if (!window.location.href.startsWith("http")) return "";
+      const base = window.location.origin + window.location.pathname;
+      const { mode, main, sub } = activeResult;
+      const qs = new URLSearchParams();
+      if (mode === "marine" && main) {
+        qs.set("c", main.id);
+      } else if (main) {
+        qs.set("f", main.id);
+        if (sub) qs.set("s", sub.id);
+      }
+      if (includeSharedFlag) qs.set("shared", "1");
+      return `${base}?${qs.toString()}`;
+    }
 
+    function syncResultUrl() {
+      const { mode, main, sub } = activeResult;
+      if (main) {
+        const titleTarget = (mode === "all" && sub) ? `${main.name} · ${sub.name}` : main.name;
+        document.title = `[결과] ${titleTarget} | 워해머 40K 테스트`;
+      }
+      if (window.location.protocol.startsWith("http") && window.history && window.history.replaceState) {
+        const nextUrl = getResultShareUrl(isSharedView);
+        if (nextUrl) window.history.replaceState(null, "", nextUrl);
+      }
+    }
+
+    // =========================================================================
+    // Result Renderer
+    // =========================================================================
+    function renderResult() {
+      const { mode, main, sub, subAlts, runners } = activeResult;
+      document.getElementById("r-shared-banner").classList.toggle("hidden", !isSharedView);
+      syncResultUrl();
+
+      const badgesEl = document.getElementById("r-badges");
+
+      if (mode === "marine") {
+        badgesEl.innerHTML = `
+          <span class="result-badge faction-${main.side}">${main.sideKr}</span>
+          <span class="result-badge ${main.tierClass}">${main.tier}</span>
+        `;
+      } else {
+        badgesEl.innerHTML = `<span class="result-badge faction-${main.side}">${main.sideKr}</span>`;
+      }
+
+      document.getElementById("r-emoji").textContent = main.emoji;
+      document.getElementById("r-name").textContent = main.name;
+      document.getElementById("r-en").textContent = main.en;
+      document.getElementById("r-quote").textContent = `“${main.quote}”`;
+      document.getElementById("r-desc").textContent = main.desc;
+
+      // Chapter / Subfaction Highlight Card (for 'all' mode)
+      const chWrap = document.getElementById("r-chapter-wrap");
+      if (mode === "all" && sub) {
+        chWrap.classList.remove("hidden");
+        document.getElementById("r-ch-eyebrow").textContent = main.subTitle || "🔥 너에게 딱 맞는 세부 챕터·군단";
+        const chBadge = document.getElementById("r-ch-badge");
+        chBadge.textContent = sub.tier;
+        chBadge.className = `result-badge ${sub.tierClass}`;
+        document.getElementById("r-ch-color").style.background = sub.color || "#d4af37";
+        document.getElementById("r-ch-name").textContent = sub.name;
+        document.getElementById("r-ch-en").textContent = sub.en;
+        document.getElementById("r-ch-quote").textContent = `“${sub.quote}”`;
+        document.getElementById("r-ch-desc").textContent = sub.desc;
+        document.getElementById("r-ch-tags").innerHTML = sub.tags.map(t => `<span class="tag">${t}</span>`).join("");
+
+        const altsWrap = document.getElementById("r-ch-alts-wrap");
+        if (subAlts && subAlts.length > 0) {
+          altsWrap.classList.remove("hidden");
+          document.getElementById("r-ch-alts").innerHTML = subAlts.map(a => `
+            <button class="chapter-alt-btn" onclick="switchSubfaction('${a.id}')">
+              <span class="chapter-alt-name"><span class="dot-sm" style="background:${a.color}"></span>${a.name}</span>
+              <span class="chapter-alt-sub">${a.tier} · ${a.short}</span>
+            </button>
+          `).join("");
+        } else {
+          altsWrap.classList.add("hidden");
+        }
+      } else {
+        chWrap.classList.add("hidden");
+      }
+
+      document.getElementById("r-tags").innerHTML = main.tags.map(t => `<span class="tag">${t}</span>`).join("");
+
+      // Stat bars (if subfaction exists, show subfaction's sharper combat profile; else main's)
+      const prof = (mode === "all" && sub) ? sub.profile : main.profile;
       const statDefs = [
-        ["근접 전투", f.profile.melee],
-        ["원거리 사격", f.profile.shoot],
-        ["맷집·생존", f.profile.tank],
-        ["기동·속도", f.profile.speed],
-        ["전술·트릭", f.profile.tricks]
+        ["근접 전투", prof.melee],
+        ["원거리 사격", prof.shoot],
+        ["맷집·생존", prof.tank],
+        ["기동·속도", prof.speed],
+        ["전술·트릭", prof.tricks],
+        ["은신·기습", prof.stealth],
+        ["화염·공성", prof.fire]
       ];
       document.getElementById("r-stats").innerHTML = statDefs.map(([lbl, val]) => `
         <div class="stat-row">
           <span>${lbl}</span>
-          <div class="stat-track"><div class="stat-fill" style="width:${val * 10}%"></div></div>
-          <span style="text-align:right; color:var(--gold-soft); font-weight:700;">${val}/10</span>
+          <div class="stat-track"><div class="stat-fill" style="width:${(val || 0) * 10}%"></div></div>
+          <span style="text-align:right; color:var(--gold-soft); font-weight:700;">${val || 0}/10</span>
         </div>
       `).join("");
 
+      document.getElementById("r-runners-title").textContent =
+        mode === "marine" ? "비슷하게 잘 맞는 다른 챕터·군단" : "비슷하게 잘 맞는 차선 팩션";
+
       document.getElementById("r-runners").innerHTML = runners.map((r, i) => `
-        <div class="runner-card" onclick="showDirectFaction('${r.id}')">
-          <div class="runner-rank">${i + 2}위 추천</div>
-          <div class="runner-name">${r.emoji} ${r.name}</div>
+        <div class="runner-card" onclick="${mode === 'marine' ? `showDirectChapter('${r.id}')` : `showDirectFaction('${r.id}')`}">
+          <div class="runner-rank">${i + 2}위 추천${r.tier ? ` · ${r.tier}` : ""}</div>
+          <div class="runner-name">${r.emoji || "⚔️"} ${r.name}</div>
           <div class="runner-short">${r.short}</div>
         </div>
       `).join("");
     }
 
+    // =========================================================================
+    // Sharing & PNG Card Export
+    // =========================================================================
     function buildShareMessage() {
-      const f = latestTop3[0];
-      const url = window.location.href.startsWith("http") ? `\n👉 나도 테스트하기: ${window.location.href}` : "";
-      const runners = latestTop3.slice(1).map((r, i) => `${i + 2}위: ${r.emoji} ${r.name}`).join(" / ");
+      const { mode, main, sub, runners } = activeResult;
+      const resultUrl = getResultShareUrl(true);
+      const baseUrl = window.location.href.startsWith("http")
+        ? window.location.origin + window.location.pathname
+        : "";
+      const urlLines = resultUrl
+        ? `\n\n👉 내 결과 화면 보기: ${resultUrl}\n⚔️ 나도 테스트하기: ${baseUrl}`
+        : "";
+      const runnerStr = runners.map((r, i) => `${i + 2}위: ${r.emoji || "⚔️"} ${r.name}`).join(" / ");
+
+      if (mode === "marine") {
+        return (
+          `⚔️ [워해머 40K 챕터·군단 찾기 테스트 결과]\n\n` +
+          `${main.emoji} 나의 운명 챕터/군단: ${main.name} (${main.en})\n` +
+          `분류: ${main.sideKr} [${main.tier}]\n` +
+          `“${main.quote}”\n\n` +
+          `📌 특징: ${main.short}\n` +
+          `${main.tags.join(" ")}\n` +
+          `🥈 차선 추천: ${runnerStr}` +
+          urlLines
+        );
+      }
+
+      const subBlock = sub
+        ? `🔥 추천 챕터/군단: ${sub.name} (${sub.en}) [${sub.tier}]\n   └ ${sub.short}\n`
+        : "";
+
       return (
-        `⚔️ [워해머 40K 나만의 팩션 테스트 결과]\n\n` +
-        `${f.emoji} 나의 운명 팩션: ${f.name} (${f.en})\n` +
-        `소속: ${f.sideKr}\n` +
-        `“${f.quote}”\n\n` +
-        `📌 특징: ${f.short}\n` +
-        `${f.tags.join(" ")}\n` +
-        `🥈 차선 추천: ${runners}` +
-        url
+        `⚔️ [워해머 40K 팩션 & 챕터 테스트 결과]\n\n` +
+        `${main.emoji} 나의 메인 팩션: ${main.name} (${main.en})\n` +
+        `${subBlock}` +
+        `소속: ${main.sideKr}\n` +
+        `“${sub ? sub.quote : main.quote}”\n\n` +
+        `${(sub ? sub.tags : main.tags).join(" ")}\n` +
+        `🥈 차선 팩션: ${runnerStr}` +
+        urlLines
       );
     }
 
     async function shareToKakao() {
+      const { mode, main, sub } = activeResult;
       const text = buildShareMessage();
-      const shareData = { title: "워해머 40K 나만의 팩션 찾기 테스트", text };
-      if (window.location.href.startsWith("http")) {
-        shareData.url = window.location.href;
+      const resultUrl = getResultShareUrl(true);
+      const titleTarget = (mode === "all" && sub) ? `${main.name} (${sub.name})` : main.name;
+      const shareData = {
+        title: `워해머 40K 테스트 결과: ${titleTarget}`,
+        text
+      };
+      if (resultUrl) {
+        shareData.url = resultUrl;
       }
-
       if (navigator.share) {
         try {
           await navigator.share(shareData);
           return;
-        } catch (e) {
-          // User cancelled or unsupported; fall through to clipboard copy
-        }
+        } catch (e) {}
       }
-      await copyText(text, "카톡에 바로 붙여넣을 수 있게 결과를 복사했습니다!");
+      await copyText(text, "카톡에 바로 붙여넣을 수 있게 내 결과와 링크를 복사했습니다!");
     }
 
     async function copyResultText() {
@@ -963,19 +2051,17 @@
     }
 
     function downloadResultCard() {
-      const f = latestTop3[0];
+      const { mode, main, sub } = activeResult;
       const canvas = document.getElementById("share-canvas");
       const ctx = canvas.getContext("2d");
       const W = canvas.width, H = canvas.height;
 
-      // Background
       const grad = ctx.createLinearGradient(0, 0, W, H);
       grad.addColorStop(0, "#12121a");
       grad.addColorStop(1, "#0b0b10");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
-      // Gold outer border
       ctx.strokeStyle = "#d4af37";
       ctx.lineWidth = 5;
       ctx.strokeRect(34, 34, W - 68, H - 68);
@@ -983,77 +2069,104 @@
       ctx.lineWidth = 2;
       ctx.strokeRect(48, 48, W - 96, H - 96);
 
-      // Header
       ctx.textAlign = "center";
       ctx.fillStyle = "#d4af37";
       ctx.font = "bold 24px Malgun Gothic, sans-serif";
-      ctx.fillText("WARHAMMER 40,000 · FACTION TEST", W / 2, 115);
+      ctx.fillText("WARHAMMER 40,000 · FACTION & CHAPTER TEST", W / 2, 110);
 
       ctx.fillStyle = "#f0d57a";
-      ctx.font = "bold 26px Malgun Gothic, sans-serif";
-      ctx.fillText(`[ ${f.sideKr} ]`, W / 2, 175);
+      ctx.font = "bold 24px Malgun Gothic, sans-serif";
+      ctx.fillText(`[ ${main.sideKr}${main.tier ? " · " + main.tier : ""} ]`, W / 2, 162);
 
-      ctx.font = "110px sans-serif";
-      ctx.fillText(f.emoji, W / 2, 315);
+      ctx.font = "96px sans-serif";
+      ctx.fillText(main.emoji, W / 2, 285);
 
       ctx.fillStyle = "#f5e3a4";
-      ctx.font = "bold 54px Malgun Gothic, sans-serif";
-      ctx.fillText(f.name, W / 2, 405);
+      ctx.font = "bold 50px Malgun Gothic, sans-serif";
+      ctx.fillText(main.name, W / 2, 365);
 
       ctx.fillStyle = "#a49f94";
-      ctx.font = "26px Georgia, serif";
-      ctx.fillText(f.en, W / 2, 448);
+      ctx.font = "24px Georgia, serif";
+      ctx.fillText(main.en, W / 2, 405);
 
-      // Quote box
-      ctx.fillStyle = "rgba(212,175,55,0.10)";
-      ctx.fillRect(90, 485, W - 180, 74);
+      let yCursor = 445;
+
+      // Subfaction / Chapter highlight box in PNG
+      if (mode === "all" && sub) {
+        ctx.fillStyle = "rgba(212,175,55,0.12)";
+        ctx.fillRect(85, yCursor, W - 170, 128);
+        ctx.strokeStyle = "rgba(212,175,55,0.55)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(85, yCursor, W - 170, 128);
+
+        ctx.fillStyle = "#d4af37";
+        ctx.font = "bold 20px Malgun Gothic, sans-serif";
+        ctx.fillText(`RECOMMENDED CHAPTER / SUBFACTION · ${sub.tier}`, W / 2, yCursor + 34);
+
+        ctx.fillStyle = "#fff3cc";
+        ctx.font = "bold 36px Malgun Gothic, sans-serif";
+        ctx.fillText(`${sub.name} (${sub.en})`, W / 2, yCursor + 80);
+
+        ctx.fillStyle = "#e0d7c3";
+        ctx.font = "20px Malgun Gothic, sans-serif";
+        ctx.fillText(sub.short, W / 2, yCursor + 112);
+
+        yCursor += 155;
+      }
+
+      // Quote
+      const quoteStr = (mode === "all" && sub) ? sub.quote : main.quote;
+      ctx.fillStyle = "rgba(255,255,255,0.04)";
+      ctx.fillRect(85, yCursor, W - 170, 68);
       ctx.fillStyle = "#efe0b4";
-      ctx.font = "italic 25px Malgun Gothic, sans-serif";
-      ctx.fillText(`“${f.quote}”`, W / 2, 532);
-
-      // Short summary
-      ctx.fillStyle = "#f1ede4";
-      ctx.font = "bold 26px Malgun Gothic, sans-serif";
-      ctx.fillText(f.short, W / 2, 620);
+      ctx.font = "italic 23px Malgun Gothic, sans-serif";
+      ctx.fillText(`“${quoteStr}”`, W / 2, yCursor + 43);
+      yCursor += 98;
 
       // Tags
+      const tagList = (mode === "all" && sub) ? sub.tags : main.tags;
       ctx.fillStyle = "#d4af37";
       ctx.font = "22px Malgun Gothic, sans-serif";
-      ctx.fillText(f.tags.join("   "), W / 2, 668);
+      ctx.fillText(tagList.join("   "), W / 2, yCursor);
+      yCursor += 56;
 
-      // Stats bars
+      // Stats
+      const prof = (mode === "all" && sub) ? sub.profile : main.profile;
       const stats = [
-        ["근접 전투", f.profile.melee],
-        ["원거리 사격", f.profile.shoot],
-        ["맷집·생존", f.profile.tank],
-        ["기동·속도", f.profile.speed],
-        ["전술·트릭", f.profile.tricks]
+        ["근접 전투", prof.melee],
+        ["원거리 사격", prof.shoot],
+        ["맷집·생존", prof.tank],
+        ["기동·속도", prof.speed],
+        ["전술·트릭", prof.tricks],
+        ["은신·기습", prof.stealth],
+        ["화염·공성", prof.fire]
       ];
       ctx.textAlign = "left";
       stats.forEach(([lbl, val], i) => {
-        const y = 740 + i * 54;
+        const y = yCursor + i * 48;
         ctx.fillStyle = "#d8d3c8";
-        ctx.font = "bold 22px Malgun Gothic, sans-serif";
+        ctx.font = "bold 21px Malgun Gothic, sans-serif";
         ctx.fillText(lbl, 110, y);
 
         ctx.fillStyle = "#232332";
-        ctx.fillRect(265, y - 18, 450, 20);
+        ctx.fillRect(265, y - 17, 450, 19);
         ctx.fillStyle = "#d4af37";
-        ctx.fillRect(265, y - 18, 45 * val, 20);
+        ctx.fillRect(265, y - 17, 45 * (val || 0), 19);
 
         ctx.fillStyle = "#f0d57a";
         ctx.textAlign = "right";
-        ctx.fillText(`${val}/10`, 790, y);
+        ctx.fillText(`${val || 0}/10`, 790, y);
         ctx.textAlign = "left";
       });
 
       ctx.textAlign = "center";
       ctx.fillStyle = "#8a857a";
       ctx.font = "20px Malgun Gothic, sans-serif";
-      ctx.fillText("워해머 40K 나만의 팩션 찾기 테스트", W / 2, 1045);
+      ctx.fillText("워해머 40K 나만의 팩션 & 챕터 찾기 테스트", W / 2, H - 62);
 
       const link = document.createElement("a");
-      link.download = `warhammer40k_${f.id}.png`;
+      const fileSlug = (mode === "all" && sub) ? `${main.id}_${sub.id}` : main.id;
+      link.download = `warhammer40k_${fileSlug}.png`;
       link.href = canvas.toDataURL("image/png");
       link.click();
       showToast("결과 카드 이미지가 저장되었습니다! 카톡방에 바로 올려보세요.");
@@ -1067,11 +2180,15 @@
       window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    // Check URL hash for shared faction preview (?f=orks)
-    initCodex();
+    // URL direct preview (?f=csm&s=night_lords&shared=1 or ?c=raptors&shared=1)
     const params = new URLSearchParams(window.location.search);
-    if (params.get("f")) {
-      showDirectFaction(params.get("f"));
+    if (params.get("shared") === "1") {
+      isSharedView = true;
+    }
+    if (params.get("c")) {
+      showDirectChapter(params.get("c"));
+    } else if (params.get("f")) {
+      showDirectFaction(params.get("f"), params.get("s"));
     }
   </script>
 </body>
