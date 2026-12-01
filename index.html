@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>워해머 40K 나만의 팩션 찾기 테스트</title>
+  <meta property="og:title" content="워해머 40K 나만의 팩션 찾기 테스트" />
+  <meta property="og:description" content="10가지 질문으로 알아보는 내 플레이 스타일에 딱 맞는 워해머 40,000 진영! (20개 팩션 지원)" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #0c0c10;
+      --card: #15151d;
+      --card-hover: #1e1e2a;
+      --gold: #d4af37;
+      --gold-soft: #f0d57a;
+      --crimson: #9e2a2b;
+      --text: #f1ede4;
+      --muted: #a49f94;
+      --border: #332c22;
+      --accent: #d4af37;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(158, 42, 43, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(212, 175, 55, 0.14), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 18px 14px 40px;
+      line-height: 1.55;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(25, 25, 34, 0.96), rgba(16, 16, 22, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 22px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(212, 175, 55, 0.16);
+    }
+
+    .crest {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.35));
+    }
+
+    .eyebrow {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--gold-soft);
+    }
+
+    .btn {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
+      font-family: inherit;
+    }
+
+    .btn:active { transform: scale(0.985); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d4af37, #a67c1e);
+      color: #141008;
+      border-color: #f0d57a;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+
+    .btn-kakao {
+      background: #FEE500;
+      color: #191600;
+      border-color: #ebd300;
+    }
+    .btn-kakao:hover { filter: brightness(0.97); }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+    .btn-secondary:hover { background: rgba(212, 175, 55, 0.12); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border-color: var(--border);
+      font-size: 13.5px;
+      padding: 11px 14px;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--gold); }
+
+    /* Quiz screen */
+    .progress-wrap {
+      margin-bottom: 20px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      background: #232330;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #9e2a2b, #d4af37);
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    .q-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid #2c2c3a;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      line-height: 1.45;
+    }
+
+    .opt-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .opt-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 3px;
+    }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+    }
+
+    /* Result screen */
+    .result-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .faction-imperium { background: rgba(212, 175, 55, 0.18); color: #f3d576; border: 1px solid #d4af37; }
+    .faction-chaos { background: rgba(185, 45, 45, 0.22); color: #ff8c8c; border: 1px solid #c93b3b; }
+    .faction-xenos { background: rgba(65, 175, 130, 0.18); color: #82e6ba; border: 1px solid #3ea87b; }
+
+    .result-head {
+      text-align: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .result-emoji {
+      font-size: 52px;
+      margin-bottom: 6px;
+    }
+
+    .result-name {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--gold-soft);
+      margin-bottom: 3px;
+    }
+
+    .result-en {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .result-quote {
+      font-size: 14px;
+      font-style: italic;
+      color: #e6d7b0;
+      background: rgba(212, 175, 55, 0.08);
+      border-left: 3px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      text-align: left;
+    }
+
+    .result-desc {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.65;
+    }
+
+    .stat-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid #262633;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box h3, .sub-section h3 {
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 74px 1fr 34px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+    .stat-row:last-child { margin-bottom: 0; }
+
+    .stat-track {
+      height: 8px;
+      background: #222230;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .stat-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #b88920, #f0d57a);
+      border-radius: 999px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #1f1f2b;
+      border: 1px solid #323244;
+      color: #d8d3c8;
+    }
+
+    .sub-section {
+      margin-bottom: 18px;
+    }
+
+    .runner-ups {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .runner-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid #2a2a38;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .runner-card:hover { border-color: var(--gold); }
+    .runner-rank { font-size: 11px; color: var(--gold); font-weight: 700; }
+    .runner-name { font-size: 14px; font-weight: 800; margin: 2px 0; }
+    .runner-short { font-size: 11.5px; color: var(--muted); }
+
+    .share-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .share-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #232018;
+      color: var(--gold-soft);
+      border: 1px solid var(--gold);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* All Factions Drawer */
+    .codex-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .codex-item {
+      background: #1a1a24;
+      border: 1px solid #2b2b3a;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .codex-item:hover { border-color: var(--gold); }
+    .codex-item .cn { font-size: 13px; font-weight: 700; }
+    .codex-item .ce { font-size: 11px; color: var(--muted); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- START SCREEN -->
+    <section id="screen-start" class="card">
+      <div class="crest">⚔️</div>
+      <div class="eyebrow">WARHAMMER 40,000 · 10TH EDITION</div>
+      <h1>나에게 맞는 워해머 40K<br/>팩션 찾기 테스트</h1>
+      <p class="subtitle">
+        인류 제국 · 카오스 · 외계인 20개 팩션 중<br/>
+        내 게임 플레이 스타일과 전투 성향에 딱 맞는 군단은?
+      </p>
+      <div class="pill-row">
+        <span class="pill">총 10문항 · 약 1분</span>
+        <span class="pill">20개 주요 팩션 지원</span>
+        <span class="pill">카톡 결과 공유</span>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()">전장으로 출격하기 →</button>
+      <div style="margin-top: 10px;">
+        <button class="btn btn-ghost" onclick="toggleCodex('start-codex')">전체 20개 팩션 미리보기</button>
+      </div>
+      <div id="start-codex" class="codex-list hidden"></div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="screen-quiz" class="card hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="q-counter">Q1 / 10</span>
+          <span id="q-percent">10%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="q-fill" class="progress-fill" style="width: 10%"></div>
+        </div>
+      </div>
+      <div id="q-title" class="q-title"></div>
+      <div id="q-options" class="options"></div>
+      <div class="quiz-nav">
+        <button id="btn-prev" class="btn btn-ghost" style="width:auto; padding:9px 14px;" onclick="prevQuestion()">← 이전 질문</button>
+        <button class="btn btn-ghost" style="width:auto; padding:9px 14px;" onclick="goHome()">처음으로</button>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="screen-result" class="card hidden">
+      <div class="result-head">
+        <div id="r-badge" class="result-badge"></div>
+        <div id="r-emoji" class="result-emoji"></div>
+        <div id="r-name" class="result-name"></div>
+        <div id="r-en" class="result-en"></div>
+        <div id="r-quote" class="result-quote"></div>
+      </div>
+
+      <p id="r-desc" class="result-desc"></p>
+
+      <div id="r-tags" class="tags"></div>
+
+      <div class="stat-box">
+        <h3>전투 성향 프로필</h3>
+        <div id="r-stats"></div>
+      </div>
+
+      <div class="sub-section">
+        <h3>비슷하게 잘 맞는 차선 팩션</h3>
+        <div id="r-runners" class="runner-ups"></div>
+      </div>
+
+      <div class="share-grid">
+        <button class="btn btn-kakao" onclick="shareToKakao()">💬 카카오톡 / 친구에게 결과 공유하기</button>
+        <div class="share-row-2">
+          <button class="btn btn-secondary" onclick="copyResultText()">📋 결과 텍스트 복사</button>
+          <button class="btn btn-secondary" onclick="downloadResultCard()">🖼 결과 카드 저장</button>
+        </div>
+        <button class="btn btn-ghost" onclick="startQuiz()">🔄 다시 테스트하기</button>
+      </div>
+    </section>
+  </div>
+
+  <canvas id="share-canvas" width="900" height="1120" class="hidden"></canvas>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // 8 Playstyle Axes:
+    // melee, shoot, horde, elite, tank, speed, tricks, vibe(imp/chaos/xenos)
+    const FACTIONS = [
+      {
+        id: "space_marines", name: "스페이스 마린", en: "Space Marines", side: "imperium", sideKr: "인류 제국", emoji: "🛡️",
+        quote: "그들은 두려움을 알지 못할 것이다.",
+        short: "밸런스 최강의 올라운더 정예 군단",
+        desc: "사격, 근접, 맷집, 기동성 어느 하나 빠지지 않는 워해머 40K의 대표 올라운더입니다. 상황에 맞춰 어떤 전술이든 유연하게 대응하고 싶고, 든든한 정예 보병과 전차의 조화를 즐기는 플레이어에게 가장 잘 맞습니다.",
+        tags: ["#올라운더", "#정예군단", "#입문최적", "#전술유연성"],
+        profile: { melee: 7, shoot: 8, horde: 3, elite: 8, tank: 8, speed: 6, tricks: 5, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "custodes", name: "아뎁투스 쿠스토데스", en: "Adeptus Custodes", side: "imperium", sideKr: "인류 제국", emoji: "👑",
+        quote: "황금의 수호자 한 명이 한 개 군단과 맞먹는다.",
+        short: "극소수 최정예 황금 탱커 & 근접 학살",
+        desc: "모델 수는 적지만 한 명 한 명이 영웅급 스펙을 자랑하는 초정예 군단입니다. 압도적인 방어력과 치명적인 근접 화력으로 적의 공격을 정면에서 버텨내며 쓸어버리는 묵직한 플레이를 선호한다면 최고의 선택입니다.",
+        tags: ["#초소수정예", "#황금갑주", "#압도적맷집", "#근접강자"],
+        profile: { melee: 9, shoot: 5, horde: 1, elite: 10, tank: 10, speed: 6, tricks: 4, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "astra_militarum", name: "아스트라 밀리타룸", en: "Astra Militarum", side: "imperium", sideKr: "인류 제국", emoji: "💣",
+        quote: "수많은 보병의 총검과 포병의 화력으로 제국을 지킨다.",
+        short: "인해전술 보병 + 압도적 전차·포병 화력",
+        desc: "끝없이 쏟아지는 보병 분대와 전장을 뒤덮는 전차·자주포의 포격으로 적을 압도하는 정통 밀리터리 팩션입니다. 명령(Order) 시스템으로 대규모 병력을 지휘하고 화력전을 펼치는 재미가 탁월합니다.",
+        tags: ["#전차군단", "#포병화력", "#인해전술", "#밀리터리감성"],
+        profile: { melee: 2, shoot: 10, horde: 10, elite: 2, tank: 6, speed: 4, tricks: 5, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "sororitas", name: "아뎁타 소로리타스", en: "Adepta Sororitas", side: "imperium", sideKr: "인류 제국", emoji: "🔥",
+        quote: "신앙은 방패요, 화염은 정화의 칼날이다.",
+        short: "기적 주사위 + 화염·멜타 중근거리 폭딜",
+        desc: "미리 확보한 '기적 주사위'로 결정적인 순간에 주사위 운을 지배하는 전술적 팩션입니다. 화염방사기와 멜타로 중근거리에서 폭발적인 화력을 쏟아붓는 짜릿한 한 방과 고딕 성녀단 감성을 즐기는 분께 추천합니다.",
+        tags: ["#기적주사위", "#중근거리폭딜", "#화염과멜타", "#고딕감성"],
+        profile: { melee: 6, shoot: 8, horde: 6, elite: 5, tank: 4, speed: 6, tricks: 9, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "admech", name: "아뎁투스 메카니쿠스", en: "Adeptus Mechanicus", side: "imperium", sideKr: "인류 제국", emoji: "⚙️",
+        quote: "살은 나약하나, 강철과 기계는 영원하다.",
+        short: "기계교 버프 시너지 + 하이테크 사격전",
+        desc: "독특한 스팀펑크·사이버네틱 미학을 지닌 기계교 군단입니다. 교리(Doctrina) 전환과 유닛 간 시너지를 꼼꼼하게 계산하며 전장을 제어하는 두뇌형 사격 플레이어에게 잘 어울립니다.",
+        tags: ["#기계교", "#시너지조합", "#하이테크사격", "#전술설계"],
+        profile: { melee: 3, shoot: 9, horde: 7, elite: 5, tank: 5, speed: 6, tricks: 8, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "imperial_knights", name: "임페리얼 나이트", en: "Imperial Knights", side: "imperium", sideKr: "인류 제국", emoji: "🤖",
+        quote: "거대한 강철의 기사들이 대지를 울리며 진군한다.",
+        short: "거대 메카 워커 소수 정예 + 압도적 화력",
+        desc: "보병 대신 거대한 워커(기사) 몇 대만으로 전장을 장악하는 로망 가득한 팩션입니다. 소수의 초대형 유닛으로 시원한 사격과 묵직한 근접전을 동시에 펼치며 시선을 사로잡고 싶다면 완벽합니다.",
+        tags: ["#거대로봇", "#초소수모델", "#화력로망", "#압도적비주얼"],
+        profile: { melee: 7, shoot: 9, horde: 1, elite: 10, tank: 10, speed: 6, tricks: 3, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "grey_knights", name: "그레이 나이트", en: "Grey Knights", side: "imperium", sideKr: "인류 제국", emoji: "✨",
+        quote: "우리는 망치이며, 어둠 속의 빛이다.",
+        short: "전장 텔레포트 기동 + 사이킥 정예 기사단",
+        desc: "매 턴 아군 정예 분대를 전장 어디로든 순간이동시키며 적의 허점을 찌르는 악마 사냥꾼 기사단입니다. 단단한 터미네이터 갑주와 사이킥 기동전을 동시에 즐기는 스마트한 엘리트 플레이어에게 적합합니다.",
+        tags: ["#순간이동", "#사이킥전사", "#엘리트기동", "#악마사냥꾼"],
+        profile: { melee: 8, shoot: 6, horde: 2, elite: 9, tank: 8, speed: 9, tricks: 9, imp: 10, chaos: 0, xenos: 0 }
+      },
+      {
+        id: "csm", name: "카오스 스페이스 마린", en: "Chaos Space Marines", side: "chaos", sideKr: "카오스", emoji: "🔱",
+        quote: "은하계여, 불타올라라!",
+        short: "하이리스크 하이리턴 '어둠의 계약' 공격형 군단",
+        desc: "어둠의 계약(Dark Pact)으로 리스크를 감수하는 대신 폭발적인 추가 데미지를 끌어내는 공격적 올라운더입니다. 사격과 근접 모두 매섭고, 과감한 승부수와 다크 판타지 간지를 좋아하는 분께 딱 맞습니다.",
+        tags: ["#하이리스크하이리턴", "#공격적올라운더", "#어둠의계약", "#다크간지"],
+        profile: { melee: 8, shoot: 7, horde: 5, elite: 7, tank: 6, speed: 7, tricks: 7, imp: 0, chaos: 10, xenos: 0 }
+      },
+      {
+        id: "death_guard", name: "데스 가드", en: "Death Guard", side: "chaos", sideKr: "카오스", emoji: "☣️",
+        quote: "부패는 피할 수 없으며, 우리는 결코 쓰러지지 않는다.",
+        short: "극강의 맷집 + 역병 오라 디버프 진격",
+        desc: "속도는 느리지만 웬만한 화력으로는 흠집조차 내기 힘든 불굴의 탱커 군단입니다. 주변 적의 방어력과 스탯을 깎는 역병 오라로 서서히 숨통을 조여가는 묵직한 장기전 스타일에 최적화되어 있습니다.",
+        tags: ["#극강탱커", "#디버프오라", "#느리지만강력", "#장기전지배"],
+        profile: { melee: 7, shoot: 6, horde: 5, elite: 7, tank: 10, speed: 2, tricks: 6, imp: 0, chaos: 10, xenos: 0 }
+      },
+      {
+        id: "world_eaters", name: "월드 이터", en: "World Eaters", side: "chaos", sideKr: "카오스", emoji: "🪓",
+        quote: "피의 신에게 피를! 해골 옥좌에 해골을!",
+        short: "100% 광폭 돌격 + 최강의 근접 학살",
+        desc: "복잡한 사격전 따위는 집어치우고 초고속으로 적진에 돌진해 체인액스로 갈아버리는 순수 근접 광전사 군단입니다. 시원시원한 돌격과 화끈한 난전, 압도적인 근접 화력을 원한다면 단연 1순위입니다.",
+        tags: ["#극강근접", "#광폭돌격", "#단순명쾌", "#피와해골"],
+        profile: { melee: 10, shoot: 1, horde: 4, elite: 8, tank: 7, speed: 9, tricks: 3, imp: 0, chaos: 10, xenos: 0 }
+      },
+      {
+        id: "thousand_sons", name: "사우전드 선즈", en: "Thousand Sons", side: "chaos", sideKr: "카오스", emoji: "🔮",
+        quote: "모든 것은 먼지일 뿐, 지식만이 힘이다.",
+        short: "마법(사이킥) 콤보 + 정교한 전술 운영",
+        desc: "카발 포인트와 다채로운 사이킥 주문을 조합해 전장을 마법으로 지배하는 두뇌파 군단입니다. 치밀한 자원 관리와 화려한 마법 콤보로 상대를 농락하는 전략적인 플레이를 즐기는 분께 강력 추천합니다.",
+        tags: ["#마법콤보", "#두뇌플레이", "#사이킥화력", "#이집트신비"],
+        profile: { melee: 4, shoot: 9, horde: 3, elite: 8, tank: 7, speed: 5, tricks: 10, imp: 0, chaos: 10, xenos: 0 }
+      },
+      {
+        id: "chaos_daemons", name: "카오스 데몬", en: "Chaos Daemons", side: "chaos", sideKr: "카오스", emoji: "👹",
+        quote: "현실의 경계가 찢어지고 워프의 악마들이 쏟아져 나온다.",
+        short: "워프 급습(딥스트라이크) + 4대 신 거대 악마",
+        desc: "그림자 영역을 펼쳐 적 코앞에 거대 악마들을 소환하는 공포의 군단입니다. 코른·젠취·너글·슬라네쉬 4대 신의 개성 넘치는 악마들을 취향껏 조합해 예측 불가능한 급습전을 펼칠 수 있습니다.",
+        tags: ["#악마군단", "#기습소환", "#거대몬스터", "#4대신조합"],
+        profile: { melee: 9, shoot: 4, horde: 6, elite: 8, tank: 7, speed: 8, tricks: 8, imp: 0, chaos: 10, xenos: 0 }
+      },
+      {
+        id: "orks", name: "오크", en: "Orks", side: "xenos", sideKr: "외계인", emoji: "💥",
+        quote: "WAAAGH!! 더 많은 다카(화력)와 더 큰 싸움을!",
+        short: "유쾌한 물량 돌격 + 화끈한 WAAAGH 폭발력",
+        desc: "승패를 떠나 전장 자체가 축제인 워해머 최고의 유쾌한 군단입니다. 엄청난 수의 보병과 폭주 차량을 몰고 'WAAAGH!'를 외치며 한 턴에 폭발적인 돌격을 감행하는 시원한 플레이가 매력입니다.",
+        tags: ["#WAAAGH", "#물량돌격", "#유쾌한난전", "#개성만점"],
+        profile: { melee: 9, shoot: 4, horde: 10, elite: 2, tank: 5, speed: 7, tricks: 4, imp: 0, chaos: 0, xenos: 10 }
+      },
+      {
+        id: "tyranids", name: "타이라니드", en: "Tyranids", side: "xenos", sideKr: "외계인", emoji: "🦖",
+        quote: "은하의 모든 생명은 하이브 마인드의 양분이 된다.",
+        short: "끝없는 외계 군체(물량 + 거대 괴수) 전장 장악",
+        desc: "셀 수 없는 소형 생체 병기 떼부터 집채만 한 괴수까지 원하는 대로 조합할 수 있는 외계 군체입니다. 빠른 전개와 압도적인 점령력으로 전장을 집어삼키는 저그/에일리언 감성을 좋아한다면 최고입니다.",
+        tags: ["#거대괴수", "#외계군체", "#전장점령", "#물량과괴수"],
+        profile: { melee: 8, shoot: 6, horde: 9, elite: 5, tank: 6, speed: 7, tricks: 7, imp: 0, chaos: 0, xenos: 10 }
+      },
+      {
+        id: "necrons", name: "네크론", en: "Necrons", side: "xenos", sideKr: "외계인", emoji: "💀",
+        quote: "우리는 죽지 않는다. 그저 다시 일어날 뿐.",
+        short: "불사의 재생 프로토콜 + 안정적인 사격·내구",
+        desc: "쓰러진 병사들이 매 턴 끊임없이 다시 일어나는 '재생 프로토콜'로 상대를 절망시키는 고대 기계 제국입니다. 조작이 직관적이면서도 단단하고 안정적인 사격·버티기 플레이를 원한다면 최고의 선택입니다.",
+        tags: ["#불사재생", "#고대기계", "#안정적운영", "#끈질긴생존"],
+        profile: { melee: 5, shoot: 8, horde: 6, elite: 7, tank: 10, speed: 4, tricks: 6, imp: 0, chaos: 0, xenos: 10 }
+      },
+      {
+        id: "aeldari", name: "아엘다리", en: "Aeldari", side: "xenos", sideKr: "외계인", emoji: "⚡",
+        quote: "운명의 실타래는 이미 우리의 손안에 있다.",
+        short: "초고속 기동 + 정밀 고화력 유리대포",
+        desc: "몸은 약하지만 번개 같은 기동력과 날카로운 정밀 화력으로 적이 반격하기도 전에 핵심 목표를 제거하는 하이테크 엘프 군단입니다. 섬세한 거리 조절과 테크니컬한 컨트롤에 자신 있는 분께 어울립니다.",
+        tags: ["#초고속기동", "#정밀타격", "#유리대포", "#고수향전술"],
+        profile: { melee: 6, shoot: 9, horde: 3, elite: 7, tank: 2, speed: 10, tricks: 9, imp: 0, chaos: 0, xenos: 10 }
+      },
+      {
+        id: "drukhari", name: "드루카리", en: "Drukhari", side: "xenos", sideKr: "외계인", emoji: "🗡️",
+        quote: "고통은 우리의 양식이며, 속도는 우리의 무기다.",
+        short: "극강의 스피드 + 치고 빠지는 잔혹한 암살",
+        desc: "고속 수송선을 타고 전장을 가로지르며 적의 약점을 순식간에 베고 사라지는 해적 암살 군단입니다. 아슬아슬한 줄타기와 극단적인 기동·치명타 플레이에서 쾌감을 느끼는 분께 완벽합니다.",
+        tags: ["#극강스피드", "#치고빠지기", "#암살특화", "#스릴만점"],
+        profile: { melee: 9, shoot: 6, horde: 5, elite: 5, tank: 1, speed: 10, tricks: 9, imp: 0, chaos: 0, xenos: 10 }
+      },
+      {
+        id: "tau", name: "타우 제국", en: "T'au Empire", side: "xenos", sideKr: "외계인", emoji: "🎯",
+        quote: "더 큰 선(For the Greater Good)을 위하여!",
+        short: "초장거리 정밀 사격 + 첨단 배틀슈트 메카",
+        desc: "근접전은 과감히 포기하고, 압도적인 사거리와 첨단 레일건·배틀슈트의 협동 조준으로 적이 다가오기도 전에 지워버리는 최강 사격 팩션입니다. 깔끔한 SF 메카 디자인과 화력전을 사랑한다면 무조건 추천!",
+        tags: ["#최강사격", "#SF메카슈트", "#장거리저격", "#협동화력"],
+        profile: { melee: 1, shoot: 10, horde: 5, elite: 7, tank: 5, speed: 8, tricks: 6, imp: 0, chaos: 0, xenos: 10 }
+      },
+      {
+        id: "votann", name: "보탄 연맹", en: "Leagues of Votann", side: "xenos", sideKr: "외계인", emoji: "⛏️",
+        quote: "빚은 반드시 갚아준다. 강철과 화력으로.",
+        short: "단단한 스페이스 드워프 + 원한 토큰 중거리 화력",
+        desc: "아군을 건드린 적에게 '원한 토큰'을 찍어 더 강력한 화력으로 응징하는 묵직한 우주 드워프 연맹입니다. 튼튼한 중장갑과 묵직한 중거리 화력, 실용적인 SF 장비 감성을 좋아하는 분께 딱입니다.",
+        tags: ["#우주드워프", "#원한복수", "#단단한중장갑", "#중거리화력"],
+        profile: { melee: 5, shoot: 9, horde: 4, elite: 8, tank: 9, speed: 4, tricks: 5, imp: 0, chaos: 0, xenos: 10 }
+      },
+      {
+        id: "gsc", name: "진스틸러 컬트", en: "Genestealer Cults", side: "xenos", sideKr: "외계인", emoji: "🕵️",
+        quote: "승천의 날이 왔다. 지하에서 봉기하라!",
+        short: "매복·기습·부활! 심리전 최강의 게릴라 팩션",
+        desc: "전장 곳곳에 매복 마커를 깔고, 쓰러진 부대가 지하에서 다시 기어 올라오며 상대를 혼란에 빠뜨리는 최고 난이도 트릭스터 팩션입니다. 치밀한 심리전과 기습 콤보로 판을 뒤집는 짜릿함을 원한다면 최고의 선택!",
+        tags: ["#매복기습", "#심리전최강", "#무한부활", "#게릴라전술"],
+        profile: { melee: 7, shoot: 6, horde: 9, elite: 2, tank: 2, speed: 8, tricks: 10, imp: 0, chaos: 0, xenos: 10 }
+      }
+    ];
+
+    const QUESTIONS = [
+      {
+        title: "전투가 시작됐다! 내가 가장 짜릿함을 느끼는 순간은?",
+        options: [
+          { text: "적이 다가오기도 전에 초장거리 화력으로 깔끔하게 지워버릴 때", sub: "완벽한 사격 각과 압도적인 화력 투사", w: { shoot: 3, melee: -2 } },
+          { text: "적진 한가운데로 돌격해 근접 무기로 시원하게 쓸어버릴 때", sub: "몸으로 부딪히는 화끈한 난전과 돌격", w: { melee: 3, shoot: -1 } },
+          { text: "사격으로 견제하다가 결정적 타이밍에 근접으로 마무리할 때", sub: "상황에 맞춘 균형 잡힌 만능 전투", w: { melee: 2, shoot: 2 } },
+          { text: "함정·순간이동·마법 콤보로 상대의 허를 완전히 찔렀을 때", sub: "머리로 이기는 심리전과 특수 규칙", w: { tricks: 3, speed: 1 } }
+        ]
+      },
+      {
+        title: "내가 지휘하고 싶은 군대의 규모는?",
+        options: [
+          { text: "소수의 최정예 영웅·거대 기체로 일당백 플레이", sub: "모델 수는 적지만 한 기 한 기가 압도적", w: { elite: 3, horde: -2, tank: 2 } },
+          { text: "적당히 튼튼한 정예 분대 + 중화기 차량 조합", sub: "균형 잡힌 표준 오케스트라 같은 편성", w: { elite: 2, shoot: 1, tank: 1 } },
+          { text: "전장을 새까맣게 뒤덮는 압도적인 대군 물량", sub: "쓰러져도 끝없이 밀려드는 인해전술", w: { horde: 3, elite: -2 } },
+          { text: "빠른 소규모 기동대 여러 개로 사방에서 치고 빠지기", sub: "유연하고 날렵한 다면 타격", w: { speed: 3, tricks: 2 } }
+        ]
+      },
+      {
+        title: "공격을 버티는 '맷집' vs 먼저 치는 '속도', 내 선택은?",
+        options: [
+          { text: "느려도 좋다! 절대 안 죽는 철벽 맷집과 재생력", sub: "정면에서 모든 화력을 받아내며 전진", w: { tank: 3, speed: -2 } },
+          { text: "맞기 전에 먼저 끝낸다! 번개 같은 스피드와 기동력", sub: "유리대포라도 압도적인 선공권이 최고", w: { speed: 3, tank: -2 } },
+          { text: "적당히 튼튼하면서 기동성도 놓치지 않는 밸런스", sub: "어느 쪽으로도 치우치지 않는 안정감", w: { tank: 2, speed: 1, elite: 1 } },
+          { text: "죽어도 또 나오거나, 아예 상대가 못 때리게 교란하기", sub: "부활·매복·디버프로 판을 꼬아놓기", w: { tricks: 3, horde: 1 } }
+        ]
+      },
+      {
+        title: "게임에서 가장 끌리는 세계관 / 비주얼 감성은?",
+        options: [
+          { text: "인류 제국의 성스러운 기사단, 전차, 황금 갑주와 고딕 성당", sub: "인류의 수호자 · 질서와 웅장함", w: { imp: 4 } },
+          { text: "타락한 어둠의 군단, 악마, 광기와 금지된 마법", sub: "카오스 · 파괴적이고 강렬한 다크 판타지", w: { chaos: 4 } },
+          { text: "첨단 SF 메카, 고대 기계, 외계 괴수나 유쾌한 오크", sub: "제노스(외계인) · 독창적이고 개성 넘치는 종족", w: { xenos: 4 } },
+          { text: "진영은 상관없어! 내 플레이 스타일만 맞으면 OK", sub: "성능과 손맛이 최우선", w: { elite: 1, shoot: 1, melee: 1 } }
+        ]
+      },
+      {
+        title: "리스크와 운(주사위)에 대한 나의 태도는?",
+        options: [
+          { text: "안정적이고 계산 가능한 탄탄한 운영이 최고다", sub: "변수 최소화, 꾸준한 스탯과 내구력", w: { tank: 2, shoot: 2, elite: 1 } },
+          { text: "하이리스크 하이리턴! 대박 터질 때의 도파민이 진리다", sub: "과감한 도박과 폭발적인 한 턴 화력", w: { melee: 2, chaos: 2, tricks: 1 } },
+          { text: "주사위 운마저 특수 규칙·버프로 내가 직접 설계한다", sub: "기적 주사위, 마법, 토큰, 시너지 관리", w: { tricks: 3, shoot: 1 } },
+          { text: "주사위 수십 개를 한꺼번에 굴리는 손맛이 최고지!", sub: "압도적인 공격 횟수와 물량전", w: { horde: 3, melee: 1 } }
+        ]
+      },
+      {
+        title: "복잡한 규칙과 콤보에 대한 나의 선호도는?",
+        options: [
+          { text: "직관적이고 단순명쾌한 게 좋다 — 보고 바로 돌격/사격!", sub: "쉬운 진입장벽, 시원시원한 전개", w: { melee: 1, tank: 2, tricks: -2 } },
+          { text: "적당한 특수 능력과 전술 선택지가 있으면 재밌다", sub: "익히기 쉬우면서도 깊이 있는 밸런스", w: { elite: 2, shoot: 1, tricks: 1 } },
+          { text: "마법·버프·매복·순간이동 등 두뇌 싸움이 깊을수록 좋다", sub: "고수향 테크니컬 팩션 환영", w: { tricks: 3, speed: 2 } }
+        ]
+      },
+      {
+        title: "전장에서 가장 멋있어 보이는 로망 유닛은?",
+        options: [
+          { text: "집채만 한 거대 메카 워커 / 첨단 배틀슈트 / 중전차", sub: "강철과 화력의 압도적 존재감", w: { shoot: 3, tank: 2, elite: 1 } },
+          { text: "전설적인 갑주를 입은 초인 기사단 & 거대 악마/괴수", sub: "카리스마 넘치는 최강 몬스터·엘리트", w: { elite: 3, melee: 2, tank: 1 } },
+          { text: "폭주하는 바이크·제트바이크·고속 강습선 편대", sub: "전장을 가르는 미친 스피드", w: { speed: 3, melee: 1 } },
+          { text: "수십 명의 보병과 괴물들이 한꺼번에 밀려오는 대군", sub: "압도적인 숫자의 미학", w: { horde: 3, shoot: 1 } }
+        ]
+      },
+      {
+        title: "상대가 내 진영을 상대로 가장 괴로워했으면 하는 포인트는?",
+        options: [
+          { text: "“아니 쟤네는 때려도 때려도 왜 안 죽어?!”", sub: "끝없는 맷집·방어력·재생", w: { tank: 3, horde: 1 } },
+          { text: "“아니 아직 턴 시작도 안 했는데 벌써 다 녹았네?!”", sub: "압도적 선공 화력 또는 폭발적 돌격", w: { shoot: 2, melee: 2, speed: 1 } },
+          { text: "“아니 방금 여기 없었는데 대체 어디서 튀어나온 거야?!”", sub: "순간이동·매복·딥스트라이크 기습", w: { tricks: 3, speed: 2 } },
+          { text: "“아니 치워도 치워도 끝없이 밀려오네?!”", sub: "끝없는 물량과 거점 장악", w: { horde: 3, tank: 1 } }
+        ]
+      },
+      {
+        title: "팀 게임(롤/오버워치/RPG 등)에서 내가 자주 맡는 포지션은?",
+        options: [
+          { text: "원거리 딜러 / 스나이퍼 (뒤에서 안전하게 폭딜)", sub: "정밀한 포지셔닝과 화력 집중", w: { shoot: 3, speed: 1, melee: -1 } },
+          { text: "브루저 / 광전사 (선봉에서 적진 붕괴)", sub: "앞장서서 싸움을 여는 돌격대장", w: { melee: 3, tank: 2 } },
+          { text: "메인 탱커 (버티면서 아군과 거점 사수)", sub: "든든한 전선 유지", w: { tank: 3, elite: 1 } },
+          { text: "암살자 / 마법사 / 서포터 (변수 창출 & 콤보)", sub: "화려한 스킬과 판 설계", w: { tricks: 3, speed: 2 } }
+        ]
+      },
+      {
+        title: "마지막 질문! 내가 워해머 40K에서 가장 바라는 한 단어는?",
+        options: [
+          { text: "명예와 영광 (Honor & Glory)", sub: "당당한 기사도와 정통 강자의 위엄", w: { imp: 3, elite: 2, tank: 1 } },
+          { text: "광기와 파괴 (Blood & Chaos)", sub: "억눌리지 않는 힘과 압도적인 폭력", w: { chaos: 3, melee: 2 } },
+          { text: "기술과 진화 (Tech & Evolution)", sub: "최첨단 화력, 불사, 혹은 생체 진화", w: { xenos: 3, shoot: 2 } },
+          { text: "기발함과 유쾌함 (Tricks & Fun)", sub: "예측 불가한 전술과 웃음이 터지는 난전", w: { xenos: 2, tricks: 2, horde: 2 } }
+        ]
+      }
+    ];
+
+    let currentIdx = 0;
+    let answers = [];
+    let latestTop3 = [];
+
+    function initCodex() {
+      const box = document.getElementById("start-codex");
+      box.innerHTML = FACTIONS.map(f => `
+        <div class="codex-item" onclick="showDirectFaction('${f.id}')">
+          <div class="cn">${f.emoji} ${f.name}</div>
+          <div class="ce">${f.sideKr} · ${f.en}</div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCodex(id) {
+      document.getElementById(id).classList.toggle("hidden");
+    }
+
+    function showScreen(id) {
+      ["screen-start", "screen-quiz", "screen-result"].forEach(s => {
+        document.getElementById(s).classList.toggle("hidden", s !== id);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      showScreen("screen-start");
+    }
+
+    function startQuiz() {
+      currentIdx = 0;
+      answers = [];
+      showScreen("screen-quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      const total = QUESTIONS.length;
+      const pct = Math.round(((currentIdx + 1) / total) * 100);
+      document.getElementById("q-counter").textContent = `Q${currentIdx + 1} / ${total}`;
+      document.getElementById("q-percent").textContent = `${pct}%`;
+      document.getElementById("q-fill").style.width = `${pct}%`;
+      document.getElementById("q-title").textContent = q.title;
+      document.getElementById("btn-prev").style.visibility = currentIdx === 0 ? "hidden" : "visible";
+
+      const optsEl = document.getElementById("q-options");
+      optsEl.innerHTML = q.options.map((opt, idx) => `
+        <button class="opt-btn" onclick="selectOption(${idx})">
+          ${opt.text}
+          <span class="opt-sub">${opt.sub}</span>
+        </button>
+      `).join("");
+    }
+
+    function selectOption(optIdx) {
+      answers[currentIdx] = optIdx;
+      if (currentIdx < QUESTIONS.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        calculateAndShowResult();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    }
+
+    function calculateAndShowResult() {
+      const user = { melee: 5, shoot: 5, horde: 5, elite: 5, tank: 5, speed: 5, tricks: 5, imp: 3, chaos: 3, xenos: 3 };
+      answers.forEach((optIdx, qIdx) => {
+        const w = QUESTIONS[qIdx].options[optIdx].w;
+        Object.keys(w).forEach(k => {
+          user[k] = (user[k] || 0) + w[k];
+        });
+      });
+
+      // Clamp user vector to 0..10
+      const keys = ["melee", "shoot", "horde", "elite", "tank", "speed", "tricks", "imp", "chaos", "xenos"];
+      keys.forEach(k => { user[k] = Math.max(0, Math.min(10, user[k])); });
+
+      // Cosine-like weighted similarity so every faction can win cleanly
+      const scored = FACTIONS.map(f => {
+        let dot = 0, magU = 0, magF = 0;
+        keys.forEach(k => {
+          const weight = (k === "imp" || k === "chaos" || k === "xenos") ? 0.65 : 1.0;
+          const u = user[k] * weight;
+          const v = f.profile[k] * weight;
+          dot += u * v;
+          magU += u * u;
+          magF += v * v;
+        });
+        const sim = dot / (Math.sqrt(magU) * Math.sqrt(magF) || 1);
+        return { faction: f, score: sim };
+      }).sort((a, b) => b.score - a.score);
+
+      latestTop3 = scored.slice(0, 3).map(s => s.faction);
+      renderResult(latestTop3[0], latestTop3.slice(1));
+      showScreen("screen-result");
+    }
+
+    function showDirectFaction(fid) {
+      const target = FACTIONS.find(f => f.id === fid);
+      if (!target) return;
+      const others = FACTIONS.filter(f => f.id !== fid && f.side === target.side).slice(0, 2);
+      latestTop3 = [target, ...others];
+      renderResult(target, others);
+      showScreen("screen-result");
+    }
+
+    function renderResult(f, runners) {
+      const badge = document.getElementById("r-badge");
+      badge.textContent = f.sideKr;
+      badge.className = `result-badge faction-${f.side}`;
+
+      document.getElementById("r-emoji").textContent = f.emoji;
+      document.getElementById("r-name").textContent = f.name;
+      document.getElementById("r-en").textContent = f.en;
+      document.getElementById("r-quote").textContent = `“${f.quote}”`;
+      document.getElementById("r-desc").textContent = f.desc;
+
+      document.getElementById("r-tags").innerHTML = f.tags.map(t => `<span class="tag">${t}</span>`).join("");
+
+      const statDefs = [
+        ["근접 전투", f.profile.melee],
+        ["원거리 사격", f.profile.shoot],
+        ["맷집·생존", f.profile.tank],
+        ["기동·속도", f.profile.speed],
+        ["전술·트릭", f.profile.tricks]
+      ];
+      document.getElementById("r-stats").innerHTML = statDefs.map(([lbl, val]) => `
+        <div class="stat-row">
+          <span>${lbl}</span>
+          <div class="stat-track"><div class="stat-fill" style="width:${val * 10}%"></div></div>
+          <span style="text-align:right; color:var(--gold-soft); font-weight:700;">${val}/10</span>
+        </div>
+      `).join("");
+
+      document.getElementById("r-runners").innerHTML = runners.map((r, i) => `
+        <div class="runner-card" onclick="showDirectFaction('${r.id}')">
+          <div class="runner-rank">${i + 2}위 추천</div>
+          <div class="runner-name">${r.emoji} ${r.name}</div>
+          <div class="runner-short">${r.short}</div>
+        </div>
+      `).join("");
+    }
+
+    function buildShareMessage() {
+      const f = latestTop3[0];
+      const url = window.location.href.startsWith("http") ? `\n👉 나도 테스트하기: ${window.location.href}` : "";
+      const runners = latestTop3.slice(1).map((r, i) => `${i + 2}위: ${r.emoji} ${r.name}`).join(" / ");
+      return (
+        `⚔️ [워해머 40K 나만의 팩션 테스트 결과]\n\n` +
+        `${f.emoji} 나의 운명 팩션: ${f.name} (${f.en})\n` +
+        `소속: ${f.sideKr}\n` +
+        `“${f.quote}”\n\n` +
+        `📌 특징: ${f.short}\n` +
+        `${f.tags.join(" ")}\n` +
+        `🥈 차선 추천: ${runners}` +
+        url
+      );
+    }
+
+    async function shareToKakao() {
+      const text = buildShareMessage();
+      const shareData = { title: "워해머 40K 나만의 팩션 찾기 테스트", text };
+      if (window.location.href.startsWith("http")) {
+        shareData.url = window.location.href;
+      }
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (e) {
+          // User cancelled or unsupported; fall through to clipboard copy
+        }
+      }
+      await copyText(text, "카톡에 바로 붙여넣을 수 있게 결과를 복사했습니다!");
+    }
+
+    async function copyResultText() {
+      await copyText(buildShareMessage(), "결과 텍스트가 클립보드에 복사되었습니다!");
+    }
+
+    async function copyText(str, toastMsg) {
+      try {
+        await navigator.clipboard.writeText(str);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      showToast(toastMsg);
+    }
+
+    function downloadResultCard() {
+      const f = latestTop3[0];
+      const canvas = document.getElementById("share-canvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+
+      // Background
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, "#12121a");
+      grad.addColorStop(1, "#0b0b10");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Gold outer border
+      ctx.strokeStyle = "#d4af37";
+      ctx.lineWidth = 5;
+      ctx.strokeRect(34, 34, W - 68, H - 68);
+      ctx.strokeStyle = "rgba(212,175,55,0.35)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(48, 48, W - 96, H - 96);
+
+      // Header
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#d4af37";
+      ctx.font = "bold 24px Malgun Gothic, sans-serif";
+      ctx.fillText("WARHAMMER 40,000 · FACTION TEST", W / 2, 115);
+
+      ctx.fillStyle = "#f0d57a";
+      ctx.font = "bold 26px Malgun Gothic, sans-serif";
+      ctx.fillText(`[ ${f.sideKr} ]`, W / 2, 175);
+
+      ctx.font = "110px sans-serif";
+      ctx.fillText(f.emoji, W / 2, 315);
+
+      ctx.fillStyle = "#f5e3a4";
+      ctx.font = "bold 54px Malgun Gothic, sans-serif";
+      ctx.fillText(f.name, W / 2, 405);
+
+      ctx.fillStyle = "#a49f94";
+      ctx.font = "26px Georgia, serif";
+      ctx.fillText(f.en, W / 2, 448);
+
+      // Quote box
+      ctx.fillStyle = "rgba(212,175,55,0.10)";
+      ctx.fillRect(90, 485, W - 180, 74);
+      ctx.fillStyle = "#efe0b4";
+      ctx.font = "italic 25px Malgun Gothic, sans-serif";
+      ctx.fillText(`“${f.quote}”`, W / 2, 532);
+
+      // Short summary
+      ctx.fillStyle = "#f1ede4";
+      ctx.font = "bold 26px Malgun Gothic, sans-serif";
+      ctx.fillText(f.short, W / 2, 620);
+
+      // Tags
+      ctx.fillStyle = "#d4af37";
+      ctx.font = "22px Malgun Gothic, sans-serif";
+      ctx.fillText(f.tags.join("   "), W / 2, 668);
+
+      // Stats bars
+      const stats = [
+        ["근접 전투", f.profile.melee],
+        ["원거리 사격", f.profile.shoot],
+        ["맷집·생존", f.profile.tank],
+        ["기동·속도", f.profile.speed],
+        ["전술·트릭", f.profile.tricks]
+      ];
+      ctx.textAlign = "left";
+      stats.forEach(([lbl, val], i) => {
+        const y = 740 + i * 54;
+        ctx.fillStyle = "#d8d3c8";
+        ctx.font = "bold 22px Malgun Gothic, sans-serif";
+        ctx.fillText(lbl, 110, y);
+
+        ctx.fillStyle = "#232332";
+        ctx.fillRect(265, y - 18, 450, 20);
+        ctx.fillStyle = "#d4af37";
+        ctx.fillRect(265, y - 18, 45 * val, 20);
+
+        ctx.fillStyle = "#f0d57a";
+        ctx.textAlign = "right";
+        ctx.fillText(`${val}/10`, 790, y);
+        ctx.textAlign = "left";
+      });
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#8a857a";
+      ctx.font = "20px Malgun Gothic, sans-serif";
+      ctx.fillText("워해머 40K 나만의 팩션 찾기 테스트", W / 2, 1045);
+
+      const link = document.createElement("a");
+      link.download = `warhammer40k_${f.id}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("결과 카드 이미지가 저장되었습니다! 카톡방에 바로 올려보세요.");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    // Check URL hash for shared faction preview (?f=orks)
+    initCodex();
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("f")) {
+      showDirectFaction(params.get("f"));
+    }
+  </script>
+</body>
+</html>
